@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bermejo · storyboard</title>
+<meta name="claude:search" content="Storyboard animado de un spot hecho con IA: el video, cada plano animado con su tiempo y su voz en off, y las referencias de producto y personajes. Se recorre como una presentación de agencia, con visor de imágenes a pantalla completa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--c1:#b5472b;--c2:#17130f;--c3:#e8a33d;--bg:light-dark(#ffffff,#0e0e0f);--ink:light-dark(#141414,#eeeeee);--soft:light-dark(#5f6166,#a2a4aa);--line:light-dark(#e6e6e6,#26272a);--panel:light-dark(#f4f4f2,#17181a);--chip:light-dark(#efefed,#202124)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:64px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0;font-weight:800}
+h2{font-size:clamp(30px,4vw,44px)}
+.why{color:var(--soft);font-size:15px;margin:6px 0 0;max-width:72ch}
+.hero{position:relative;min-height:min(78vh,720px);display:flex;align-items:flex-end;color:#fff;background:var(--c2) center/cover no-repeat;padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.82))}
+.hero .wrap{position:relative;width:100%}
+.hero small{font-weight:600;color:var(--c3);font-size:15px}
+body.compacta .hero{min-height:0;padding-block:22px 18px;background-image:none!important}body.compacta .hero::before{display:none}
+body.compacta .hero h1{font-size:clamp(26px,4vw,40px);margin-top:2px}body.compacta .hero h1 span{display:inline;font-size:1em;margin:0;opacity:.85}
+body.compacta .hero h1 span::before{content:" · "}body.compacta #edicion h2{display:none}body.compacta #galeria h2{display:none}
+body.compacta #edicion,body.compacta #galeria{padding-top:24px}.fuera{display:none!important}
+.hero h1{font-size:clamp(44px,8vw,96px);margin-top:6px}
+.hero h1 span{display:block;font-weight:600;font-size:.42em;color:#fff;opacity:.9;margin-top:6px}
+.hero p{max-width:62ch;margin:14px 0 0;font-size:17px;color:#e6e6e6}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tags span{font-size:13px;background:rgba(255,255,255,.14);color:#fff;border-radius:6px;padding:4px 10px;backdrop-filter:blur(6px)}
+.av{background:var(--c1);color:#fff}
+.av .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+.av .pct{font:800 clamp(48px,7vw,80px)/.9 "Barlow Condensed",sans-serif}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:6px;margin-top:20px}
+.steps div{border-top:6px solid rgba(255,255,255,.28);padding-top:8px}
+.steps .ok{border-color:#fff}.steps .revisar,.steps .ajuste{border-color:var(--c3)}
+.steps b{display:block;font-size:15px}.steps span{font-size:13px;opacity:.85}
+.steps em{display:block;font-style:normal;font-size:12px;font-weight:600;margin-top:2px;color:var(--c3)}.steps .ok em{color:#fff}
+.pend{background:var(--c2);color:#fff}
+.pend ol{margin:12px 0 0;padding-left:22px;display:grid;gap:6px;max-width:80ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--chip);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:500;white-space:nowrap}
+.fhead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;margin:42px 0 18px}
+.fhead:first-child{margin-top:0}
+.fhead .why{margin:0}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px}
+.fr{display:flex;flex-direction:column;gap:7px}
+.img{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.img img,.img video{width:100%;height:100%;object-fit:cover;display:block}
+.img.z{cursor:zoom-in}
+.vacio{height:100%;display:grid;place-items:center;padding:12%;text-align:center;color:var(--soft);font-size:14px;background:repeating-linear-gradient(135deg,transparent 0 14px,var(--chip) 14px 15px)}
+.badge{position:absolute;left:10px;top:10px;background:var(--c1);color:#fff;font:800 17px "Barlow Condensed",sans-serif;padding:2px 9px;border-radius:6px}
+.t{position:absolute;right:10px;top:10px;background:#fff;color:#141414;font-size:13px;font-weight:600;padding:3px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
+.st{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;color:#fff;background:#6b6d72}
+.st.ok{background:#1f8a4c}.st.revisar{background:#2f6fd6}.st.ajuste{background:#b7791f}.st.rehacer{background:#c53030}.st.nuevo{background:#7b4fd6}
+.anim{position:absolute;right:10px;bottom:10px;background:var(--c1);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px}
+.fr h3{font-size:22px;margin-top:4px}
+.fr .pl{font-size:13px;color:var(--soft);margin:0}
+.fr .ac{font-size:15px;margin:0}
+.fr .vo{font-size:15px;font-style:italic;margin:0;padding-left:10px;border-left:3px solid var(--c1)}
+.fr .ot{font-size:13px;font-weight:600;color:var(--c1);margin:0}
+.fr .nt{font-size:13px;color:var(--soft);margin:0}
+.panel{background:var(--panel)}
+.cli .av,.cli .pend,.cli #costos,.cli .in,.cli .fhead .why{display:none}
+.cierre{background:var(--c2);color:#fff;padding-bottom:calc(clamp(28px,4vw,56px) + env(safe-area-inset-bottom,0px))}
+.cierre .lema{font:800 clamp(40px,7vw,84px)/1 "Barlow Condensed",sans-serif;max-width:16ch;margin:0}
+.cierre .lema span{color:var(--c1)}
+.cierre .txt{color:#cfcfcf;max-width:60ch;margin:16px 0 0;font-size:17px}
+.cierre .sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin:34px 0 0;padding:0;list-style:none}
+.cierre .sig li{border-top:3px solid var(--c1);padding-top:10px;font-size:15px;color:#e6e6e6}
+.cierre .sig b{display:block;color:#fff;font-size:16px}
+.cierre .pie{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:center;margin-top:44px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);font-size:14px;color:#a9a9a9}
+.cierre .pie b{color:#fff;font-weight:600}
+.cierre .pie a{color:#fff;text-decoration:none;background:rgba(255,255,255,.12);border-radius:99px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center}
+.eds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;margin-top:18px}.eds .main{grid-column:1/-1}
+.eds figure{margin:0}.eds video{width:100%;aspect-ratio:16/9;display:block;background:#000;border-radius:10px}
+.eds video.vert{aspect-ratio:9/16;width:auto;max-width:100%;max-height:78vh;margin:0 auto}
+.eds figcaption{padding-top:8px;font-size:14px}.eds b{display:block;font-size:16px}.eds span{color:var(--soft)}
+.met{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin:18px 0 28px;padding:0;list-style:none}
+.met li{border-top:3px solid var(--c1);padding-top:10px;font-size:15px}
+.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px}
+.fichas figure{margin:0}.fichas .img{aspect-ratio:4/3;background:#fff}.fichas .img img{object-fit:contain}
+.fichas figcaption{padding-top:8px;font-size:14px}.fichas b{display:block;font-size:15px}.fichas span{color:var(--soft)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:22px;margin-top:20px}
+.kpi b{display:block;font:800 clamp(36px,5vw,54px)/1 "Barlow Condensed",sans-serif}.kpi .r b{color:var(--c1)}
+.kpi span{font-size:14px;color:var(--soft)}
+.bar{height:14px;background:var(--chip);border-radius:99px;overflow:hidden;margin-top:24px}.bar i{display:block;height:100%;background:var(--c1)}
+.barl{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:22px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--soft);padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line)}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+details{margin-top:30px}summary{cursor:pointer;color:var(--soft);font-weight:500;min-height:44px;display:flex;align-items:center}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px}
+.minis figure{margin:0;font-size:13px;color:var(--soft)}.minis img{width:100%;border-radius:8px;display:block;cursor:zoom-in}
+footer{color:var(--soft);font-size:13px}
+.cm{margin-top:10px}.cm textarea{width:100%;min-height:64px;font:15px/1.4 inherit;font-family:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:inherit;resize:vertical}
+.cm textarea:focus{outline:2px solid var(--c1);outline-offset:1px}.cm small{display:block;font-size:13px;color:var(--soft);min-height:18px;margin-top:2px}
+.cm.gen textarea{min-height:96px}
+.lb{position:fixed;inset:0;z-index:50;background:#070707;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(env(safe-area-inset-top,0px) + 10px) max(2vw,12px) calc(env(safe-area-inset-bottom,0px) + 12px)}
+.lb[hidden]{display:none}
+.lb .barra{display:flex;justify-content:space-between;align-items:center;color:#eee;gap:12px}
+.lb .barra b{font:800 20px "Barlow Condensed",sans-serif}
+.lb .stage{display:grid;place-items:center;min-height:0;position:relative}
+.lb .stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.lb button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:99px;min-width:44px;height:44px;font-size:22px;cursor:pointer}
+.lb button:hover,.lb button:focus-visible{background:rgba(255,255,255,.26)}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%)}.lb .prev{left:4px}.lb .next{right:4px}
+.lb p{color:#c8c8c8;margin:8px auto 0;max-width:900px;text-align:center;font-size:15px}
+:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
+.tabs{background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px,env(safe-area-inset-left,0px))}.tabs .wrap{display:flex;gap:6px;padding-block:12px}
+.tabs button{font:inherit;font-weight:600;font-size:16px;border:0;border-radius:99px;padding:10px 22px;background:var(--chip);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--c1);color:#fff}
+body.t-fotos .vid{display:none!important}body:not(.t-fotos) #galeria{display:none!important}
+.gtool{display:flex;gap:6px;align-items:center;margin:0 0 18px;flex-wrap:wrap}.gtool span{font-size:14px;opacity:.75;margin-right:4px}
+.gtool button{font:inherit;font-size:14px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:6px 14px;cursor:pointer}
+.gtool button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gal{display:grid;grid-template-columns:repeat(var(--gc,3),minmax(0,1fr));gap:22px}
+.gi{margin:0;display:flex;flex-direction:column;gap:8px}
+.gi .img{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}.gi .img img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.gi .img:hover img{transform:scale(1.03)}
+.gi .rk{position:absolute;left:10px;top:10px;background:var(--c3);color:#000;font-weight:700;border-radius:99px;min-width:32px;height:32px;display:grid;place-items:center;font-size:15px}
+.gi h3{margin:2px 0 0;font-size:17px}.gi .es{display:inline-block;font-size:12px;border:1px solid currentColor;border-radius:99px;padding:1px 9px;margin:0 6px 4px 0;opacity:.75}
+.gi p{margin:0;font-size:14px;opacity:.85}
+.gi details{font-size:13px;margin-top:auto}.gi summary{cursor:pointer;opacity:.75}
+.gi .vs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:8px}
+.gi .vs .img{aspect-ratio:16/9;border-radius:6px}.gi .vs small{display:block;font-size:12px;opacity:.7;margin-top:3px;line-height:1.3}
+@media(max-width:900px){.gal{--gc:2!important}}@media(max-width:600px){.gal{--gc:1!important}.gtool{display:none}}
+@media(prefers-reduced-motion:reduce){.img video{display:none}}
+</style></head><body>
+<header class="hero band" id="hero"><div class="wrap"><small id="hS">Tablero de producción</small><h1 id="hT"></h1><p id="hP"></p><div class="tags" id="hTags"></div></div></header>
+<div class="tabs" id="tabs" hidden role="tablist"><div class="wrap"><button role="tab" data-tab="video" aria-selected="true">Video</button><button role="tab" data-tab="fotos" aria-selected="false">Fotos</button></div></div>
+
+<nav><div class="wrap"><a href="#edicion">Edición</a><a href="#storyboard">Storyboard</a><a href="#referencias">Referencias</a></div></nav>
+<section class="band" id="galeria" hidden><div class="wrap"><h2 id="galT"></h2><p class="why" id="galP"></p>
+<div class="gtool" id="gtool"><span>Ver de a</span><button data-c="1" aria-pressed="false">1</button><button data-c="2" aria-pressed="false">2</button><button data-c="3" aria-pressed="true">3</button></div><div class="gal" id="gal"></div></div></section>
+<section class="band" id="edicion" hidden><div class="wrap"><h2>Edición</h2><div class="eds" id="eds"></div></div></section>
+<section class="band" id="storyboard"><div class="wrap" id="board"></div></section>
+<section class="band panel" id="referencias"><div class="wrap"><h2>Referencias y método</h2><ul class="met" id="met"></ul><div class="fichas" id="fichas"></div></div></section>
+
+<footer class="band cierre" id="cierre"><div class="wrap"><p class="lema" id="lema"></p><p class="txt" id="cTxt"></p><ul class="sig" id="sig"></ul>
+<div class="pie"><span id="pie"></span><a href="#hero">Volver arriba ↑</a></div></div></footer>
+<div class="lb" id="lb" hidden><div class="barra"><b id="lbT"></b><button id="lbX" aria-label="Cerrar">×</button></div>
+<div class="stage"><img id="lbI" alt=""><button class="nav prev" id="lbP" aria-label="Anterior">‹</button><button class="nav next" id="lbN" aria-label="Siguiente">›</button></div><p id="lbC"></p></div>
+<script id="data" type="application/json">{"titulo": "Bermejo", "pieza": "Del corte al antojo", "bajada": "", "tags": [], "fases": {"1": "01 · Preparación", "2": "02 · A la parrilla", "3": "03 · La vuelta", "4": "04 · El antojo"}, "metodo": ["Producto fiel: antes de animar fijamos una imagen maestra cruda y otra cocida del asado banderita, con su forma, grosor y huesitos. Cada plano se genera y se revisa contra ellas.", "Continuidad de rodaje real: la misma tabla, la misma parrilla y la misma tira de plano a plano, con cortes por movimiento y en registro como en el guion.", "Luz cálida lateral, profundidad de campo corta, cámara lenta en los gestos y el sonido de la toma: sal, chisporroteo y cuchillo sobre madera."], "cierre": {"lema": "Del corte al *antojo*.", "texto": "Esta pieza muestra el método completo: anatomía fiel del producto, continuidad entre planos y terminación de comercial gastronómico.", "siguiente": []}, "firma": "", "vista": {"compacta": true, "secciones": ["edicion"]}, "galeria": {"titulo": "Set de cortes argentinos", "intro": "Tocá una para verla grande y pasá con las flechas. Debajo de cada una, más tomas.", "items": [{"img": "sb/f-parrillada-v3.jpg", "titulo": "Parrillada en tabla", "escena": ["mesa", "tabla", "vino", "mano"], "nota": "Tira con hueso, chorizo, morcilla, mollejas, chinchulines y chimichurri.", "versiones": [{"img": "sb/f-parrillada-v4.jpg"}, {"img": "sb/f-tira-v1.jpg"}]}, {"img": "sb/f-bife-v3.jpg", "titulo": "Bife de chorizo", "escena": ["tabla", "corte", "vino"], "nota": "Mano cortando, centro rosado parejo y la grasa dorada.", "versiones": [{"img": "sb/f-bife-v4.jpg"}, {"img": "sb/f-bife-v1.jpg"}]}, {"img": "sb/f-ojo-v5.jpg", "titulo": "Ojo de bife", "escena": ["mesa", "corte", "vino", "pan"], "nota": "Sin hueso, servido en plato, alguien cortando, con pan y vino.", "versiones": [{"img": "sb/f-ojo-v6.jpg"}, {"img": "sb/f-ojo-v4.jpg"}, {"img": "sb/f-ojo-v3.jpg"}, {"img": "sb/f-ojo-v1.jpg"}]}, {"img": "sb/f-mollejas-v3.jpg", "titulo": "Mollejas a la provenzal", "escena": ["mesa", "tenedor", "vino"], "nota": "Cazuela, ajo y perejil, el tenedor pinchando una.", "versiones": [{"img": "sb/f-mollejas-v1.jpg"}, {"img": "sb/f-mollejas-v4.jpg"}, {"img": "sb/f-mollejas-v2.jpg"}]}, {"img": "sb/f-provoleta-v5.jpg", "titulo": "Provoleta", "escena": ["mesa", "mano", "vino", "pan"], "nota": "En provoletera, mojando pan en el queso, con vino.", "versiones": [{"img": "sb/f-provoleta-v6.jpg"}, {"img": "sb/f-provoleta-v3.jpg"}, {"img": "sb/f-provoleta-v4.jpg"}, {"img": "sb/f-provoleta-v1.jpg"}]}, {"img": "sb/f-choripan-v6.jpg", "titulo": "Choripán", "escena": ["junto a la parrilla", "mano", "chimichurri"], "nota": "Chorizo abierto en el pan con chimichurri, en la mano, la parrilla detrás.", "versiones": [{"img": "sb/f-choripan-v5.jpg"}, {"img": "sb/f-chorizo-v3.jpg"}, {"img": "sb/f-chorizo-v4.jpg"}, {"img": "sb/f-achuras-v2.jpg"}, {"img": "sb/f-achuras-v1.jpg"}]}, {"img": "sb/f-chinchulines-v4.jpg", "titulo": "Chinchulines", "escena": ["parrilla", "pinza"], "nota": "Anillos crocantes, la pinza dándolos vuelta.", "versiones": [{"img": "sb/f-chinchulines-v3.jpg"}]}, {"img": "sb/f-entrana-v6.jpg", "titulo": "Entraña", "escena": ["parrilla", "pinza"], "nota": "Larga y finita sobre la parrilla, como es una entraña.", "versiones": [{"img": "sb/f-entrana-v5.jpg"}, {"img": "sb/f-entrana-v3.jpg"}, {"img": "sb/f-entrana-v2.jpg"}, {"img": "sb/f-entrana-v4.jpg"}, {"img": "sb/f-entrana-v1.jpg"}]}, {"img": "sb/f-tira-v6.jpg", "titulo": "Asado de tira servido", "escena": ["mesa", "vino", "ensalada"], "nota": "Porción en plato con chimichurri, vino y ensalada.", "versiones": [{"img": "sb/f-tira-v5.jpg"}, {"img": "sb/f-tira-v3.jpg"}, {"img": "sb/f-tira-v4.jpg"}]}, {"img": "sb/f-vacio-v5.jpg", "titulo": "Bife ancho", "escena": ["tabla", "corte", "chimichurri"], "nota": "Cortándose en tabla, con chimichurri.", "versiones": [{"img": "sb/f-vacio-v6.jpg"}, {"img": "sb/f-vacio-v4.jpg"}, {"img": "sb/f-vacio-v3.jpg"}, {"img": "sb/f-vacio-v1.jpg"}, {"img": "sb/f-vacio-v2.jpg"}]}]}, "planos": [], "fichas": [], "edicion": [{"archivo": "export/banderita-v10.mp4", "titulo": "Video 16:9", "poster_s": 6.0, "src": "clips/ed-banderita-v10.mp4", "poster": "sb/ed-banderita-v10.jpg"}, {"archivo": "export/banderita-v10-9x16.mp4", "titulo": "Reel 9:16", "poster_s": 6.0, "src": "clips/ed-banderita-v10-9x16.mp4", "poster": "sb/ed-banderita-v10-9x16.jpg"}], "portada": null, "fecha": "15/12/2026 19:22", "cliente": true, "etiqueta": "Tablero de producción"}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById("data").textContent);
+const E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const EST={ok:"Aprobado",revisar:"Para tu OK",ajuste:"Ajuste chico",rehacer:"Rehacer",nuevo:"Nuevo",pendiente:"Pendiente"};
+if(D.cliente){document.body.classList.add("cli");$("hS").textContent=D.etiqueta||"Storyboard";}
+{const c=D.cierre||{};
+$("lema").innerHTML=c.lema?E(c.lema).replace(/\*(.+?)\*/g,"<span>$1</span>"):E(D.titulo);
+$("cTxt").textContent=c.texto||"";
+$("sig").innerHTML=(c.siguiente||[]).map(x=>`<li><b>${E(x[0])}</b>${E(x[1])}</li>`).join("");
+$("pie").innerHTML=[D.firma?`<b>${E(D.firma)}</b>`:"",E(D.titulo)+(D.pieza?" · "+E(D.pieza):""),E(D.fecha.slice(0,10))].filter(Boolean).join(" · ");}
+const usd=n=>"USD "+Number(n||0).toLocaleString("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+if(D.portada)$("hero").style.backgroundImage=`url("${D.portada.replace(".jpg","-hd.jpg")}")`;
+$("hT").innerHTML=`${E(D.titulo)}${D.pieza?`<span>${E(D.pieza)}</span>`:""}`;
+$("hP").textContent=D.bajada||"";
+$("hTags").innerHTML=(D.tags||[]).map(t=>`<span>${E(t)}</span>`).join("");
+if(D.vista&&D.vista.compacta){document.body.classList.add("compacta");const ok=new Set(["galeria",...(D.vista.secciones||[])]);
+document.querySelectorAll("body > section, body > nav, body > footer").forEach(el=>{if(!ok.has(el.id))el.classList.add("fuera")});
+if(!D.bajada)$("hP").classList.add("fuera");if(!(D.tags||[]).length)$("hTags").classList.add("fuera");}
+
+
+const P=D.planos||[],pasos=D.pasos||[];
+
+
+const EDS=D.edicion||[];
+if(EDS.length){$("edicion").hidden=false;$("eds").innerHTML=EDS.map((e,i)=>`<figure data-ed="${i}"${i?"":' class="main"'}><video${/9x16|vertical/i.test(e.src)?' class="vert"':""} src="${E(e.src)}" poster="${E(e.poster||"")}" controls playsinline preload="metadata"></video><figcaption><b>${E(e.titulo)}</b>${e.nota?`<span>${E(e.nota)}</span>`:""}</figcaption></figure>`).join("");}
+
+const LB=[];
+const fases={};P.forEach(p=>(fases[p.fase]=fases[p.fase]||[]).push(p));
+$("board").innerHTML=Object.keys(fases).sort().map(f=>{
+const ps=fases[f].sort((a,b)=>String(a.tiempo).localeCompare(String(b.tiempo)));
+const hechos=ps.filter(p=>p.img).length;
+return `<div class="fhead"><h2>${E((D.fases||{})[f]||"Fase "+f)}</h2><p class="why">${hechos} de ${ps.length} cuadros</p></div><div class="board">`+ps.map(p=>{
+let media;
+if(p.img){const k=LB.push({src:p.img.replace(".jpg","-hd.jpg"),t:`${p.id} · ${p.titulo} · ${p.tiempo}`,c:p.accion})-1;
+media=p.clip?`<video src="${E(p.clip)}" poster="${E(p.img)}" autoplay muted loop playsinline></video><span class="anim">Animado</span>`:`<img src="${E(p.img)}" alt="${E(p.titulo)}" loading="lazy">`;
+media=`<div class="img z" data-k="${k}" tabindex="0" role="button" aria-label="Ver ${E(p.id)} en grande">${media}`;}
+else media=`<div class="img"><div class="vacio">${E(p.plano)}</div>`;
+return `<article class="fr" data-id="${E(p.id)}">${media}<span class="badge">${E(p.id)}</span><span class="t">${E(p.tiempo)}</span>${p.estado?`<span class="st ${E(p.estado)}">${E(EST[p.estado]||p.estado)}</span>`:""}</div>
+<h3>${E(p.titulo)}</h3><p class="pl">${E(p.plano)}${(p.versiones||0)>1?` · ${p.versiones} versiones`:""}</p><p class="ac">${E(p.accion)}</p>
+${p.vo?`<p class="vo">«${E(p.vo)}»</p>`:""}${p.pantalla?`<p class="ot">En pantalla: ${E(p.pantalla)}</p>`:""}${p.nota?`<p class="nt">${E(p.nota)}</p>`:""}${p.nota_clip?`<p class="nt">${E(p.nota_clip)}</p>`:""}</article>`}).join("")+"</div>"}).join("");
+
+if(D.galeria&&(D.galeria.items||[]).length){const G=D.galeria;$("galeria").hidden=false;$("tabs").hidden=false;
+$("galT").textContent=G.titulo||"Fotos";$("galP").textContent=G.intro||"";
+const mains=G.items.filter(f=>f.img).map(f=>LB.push({src:f.img.replace(".jpg","-hd.jpg"),t:(f.rank?f.rank+". ":"")+f.titulo,c:f.nota,g:"fotos"})-1);
+$("gal").innerHTML=G.items.filter(f=>f.img).map((f,i)=>{const k=mains[i];const vs=(f.versiones||[]).filter(v=>v.img);
+const kv=vs.map(v=>LB.push({src:v.img.replace(".jpg","-hd.jpg"),t:f.titulo+" · "+(v.titulo||(D.cliente?"otra toma":"descarte")),c:v.nota,g:"v"+i})-1);
+return `<figure class="gi"><div class="img z" data-k="${k}" tabindex="0" role="button" aria-label="Ver ${E(f.titulo)} en grande"><img src="${E(f.img)}" alt="${E(f.titulo)}" loading="lazy">${f.rank?`<span class="rk">${E(f.rank)}</span>`:""}</div>
+<h3>${E(f.titulo)}</h3><div>${(f.escena||[]).map(t=>`<span class="es">${E(t)}</span>`).join("")}</div><p>${E(f.nota||"")}</p>
+${vs.length?`<details><summary>${D.cliente?"Más tomas":"Descartes de esta foto"} (${vs.length})</summary><div class="vs">${vs.map((v,j)=>`<div><div class="img z" data-k="${kv[j]}" tabindex="0" role="button" aria-label="Ver otra toma en grande"><img src="${E(v.img)}" alt="" loading="lazy"></div><small>${E(v.nota||"")}</small></div>`).join("")}</div></details>`:""}</figure>`}).join("");
+const setC=c=>{$("gal").style.setProperty("--gc",c);document.querySelectorAll("#gtool button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.c==c)))};
+document.querySelectorAll("#gtool button").forEach(b=>b.onclick=()=>setC(b.dataset.c));
+document.querySelectorAll("body > section, body > nav").forEach(el=>{if(el.id!=="galeria")el.classList.add("vid")});
+const tab=t=>{document.body.classList.toggle("t-fotos",t==="fotos");document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===t)));
+if(location.hash!=="#"+t)history.replaceState(null,"","#"+t)};
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{tab(b.dataset.tab);$("tabs").scrollIntoView({block:"start"})});
+tab(location.hash==="#fotos"?"fotos":"video");}
+
+$("met").innerHTML=(D.metodo||[]).map(m=>`<li>${E(m)}</li>`).join("");
+$("fichas").innerHTML=(D.fichas||[]).filter(f=>f.img).map(f=>{const k=LB.push({src:f.img.replace(".jpg","-hd.jpg"),t:f.titulo,c:f.nota})-1;
+return `<figure><div class="img z" data-k="${k}" tabindex="0" role="button" aria-label="Ver ${E(f.titulo)} en grande"><img src="${E(f.img)}" alt="${E(f.titulo)}" loading="lazy"></div><figcaption><b>${E(f.titulo)}</b><span>${E(f.nota)}</span></figcaption></figure>`}).join("");
+
+
+
+
+
+const lb=$("lb");let cur=0;
+const show=i=>{cur=(i+LB.length)%LB.length;const x=LB[cur];$("lbI").src=x.src;$("lbT").textContent=x.t;$("lbC").textContent=x.c||"";lb.hidden=false;};
+document.querySelectorAll("[data-k]").forEach(el=>{el.addEventListener("click",()=>show(+el.dataset.k));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show(+el.dataset.k)}})});
+$("lbX").onclick=()=>lb.hidden=true;
+const step=d=>{let j=cur;for(let n=0;n<LB.length;n++){j=(j+d+LB.length)%LB.length;if(LB[j].g===LB[cur].g)break}show(j)};
+$("lbP").onclick=e=>{e.stopPropagation();step(-1)};$("lbN").onclick=e=>{e.stopPropagation();step(1)};
+lb.addEventListener("click",e=>{if(e.target===lb||e.target.classList.contains("stage"))lb.hidden=true;});
+addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")lb.hidden=true;if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);});
+let sx=0;lb.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)step(d<0?1:-1);});
+}
+</script></body></html>
