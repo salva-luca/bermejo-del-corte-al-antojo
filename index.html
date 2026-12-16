@@ -1,227 +1,281 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bermejo · storyboard</title>
-<meta name="claude:search" content="Storyboard animado de un spot hecho con IA: el video, cada plano animado con su tiempo y su voz en off, y las referencias de producto y personajes. Se recorre como una presentación de agencia, con visor de imágenes a pantalla completa.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bermejo · Tablero de trabajo</title>
+<meta name="claude:search" content="Tablero de trabajo de un proyecto de marca y contenido hasta la apertura de un local: cronograma tipo Gantt con hitos, frentes de trabajo con su estado y el avance de las piezas contratadas, tareas de cada lado con fecha, preguntas abiertas con cajas de respuesta y una sección de pruebas iniciales con video y fotos. Funciona como un retroplanning y seguimiento de proyecto.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--c1:#b5472b;--c2:#17130f;--c3:#e8a33d;--bg:light-dark(#ffffff,#0e0e0f);--ink:light-dark(#141414,#eeeeee);--soft:light-dark(#5f6166,#a2a4aa);--line:light-dark(#e6e6e6,#26272a);--panel:light-dark(#f4f4f2,#17181a);--chip:light-dark(#efefed,#202124)}
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f4,#15110f);--ink:light-dark(#1d1916,#f1e9e2);--soft:light-dark(#6b625b,#ad9f95);--line:light-dark(#e7ddd4,#2e2622);--pale:light-dark(#f3e9e1,#211a17);--card:light-dark(#ffffff,#1b1613);--red:#a3301e;--red2:light-dark(#a3301e,#e0674f);--rojo-claro:light-dark(#f6d9d1,#4a1d14)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-html{scroll-padding-top:64px}
-.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px,env(safe-area-inset-left,0px))}
+html{scroll-padding-top:72px}
+.band{padding-block:clamp(26px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0;font-weight:800}
-h2{font-size:clamp(30px,4vw,44px)}
-.why{color:var(--soft);font-size:15px;margin:6px 0 0;max-width:72ch}
-.hero{position:relative;min-height:min(78vh,720px);display:flex;align-items:flex-end;color:#fff;background:var(--c2) center/cover no-repeat;padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.82))}
-.hero .wrap{position:relative;width:100%}
-.hero small{font-weight:600;color:var(--c3);font-size:15px}
-body.compacta .hero{min-height:0;padding-block:22px 18px;background-image:none!important}body.compacta .hero::before{display:none}
-body.compacta .hero h1{font-size:clamp(26px,4vw,40px);margin-top:2px}body.compacta .hero h1 span{display:inline;font-size:1em;margin:0;opacity:.85}
-body.compacta .hero h1 span::before{content:" · "}body.compacta #edicion h2{display:none}body.compacta #galeria h2{display:none}
-body.compacta #edicion,body.compacta #galeria{padding-top:24px}.fuera{display:none!important}
-.hero h1{font-size:clamp(44px,8vw,96px);margin-top:6px}
-.hero h1 span{display:block;font-weight:600;font-size:.42em;color:#fff;opacity:.9;margin-top:6px}
-.hero p{max-width:62ch;margin:14px 0 0;font-size:17px;color:#e6e6e6}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.tags span{font-size:13px;background:rgba(255,255,255,.14);color:#fff;border-radius:6px;padding:4px 10px;backdrop-filter:blur(6px)}
-.av{background:var(--c1);color:#fff}
-.av .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
-.av .pct{font:800 clamp(48px,7vw,80px)/.9 "Barlow Condensed",sans-serif}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:6px;margin-top:20px}
-.steps div{border-top:6px solid rgba(255,255,255,.28);padding-top:8px}
-.steps .ok{border-color:#fff}.steps .revisar,.steps .ajuste{border-color:var(--c3)}
-.steps b{display:block;font-size:15px}.steps span{font-size:13px;opacity:.85}
-.steps em{display:block;font-style:normal;font-size:12px;font-weight:600;margin-top:2px;color:var(--c3)}.steps .ok em{color:#fff}
-.pend{background:var(--c2);color:#fff}
-.pend ol{margin:12px 0 0;padding-left:22px;display:grid;gap:6px;max-width:80ch}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
-nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--chip);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:500;white-space:nowrap}
-.fhead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;margin:42px 0 18px}
-.fhead:first-child{margin-top:0}
-.fhead .why{margin:0}
-.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:26px}
-.fr{display:flex;flex-direction:column;gap:7px}
-.img{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
-.img img,.img video{width:100%;height:100%;object-fit:cover;display:block}
-.img.z{cursor:zoom-in}
-.vacio{height:100%;display:grid;place-items:center;padding:12%;text-align:center;color:var(--soft);font-size:14px;background:repeating-linear-gradient(135deg,transparent 0 14px,var(--chip) 14px 15px)}
-.badge{position:absolute;left:10px;top:10px;background:var(--c1);color:#fff;font:800 17px "Barlow Condensed",sans-serif;padding:2px 9px;border-radius:6px}
-.t{position:absolute;right:10px;top:10px;background:#fff;color:#141414;font-size:13px;font-weight:600;padding:3px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
-.st{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;color:#fff;background:#6b6d72}
-.st.ok{background:#1f8a4c}.st.revisar{background:#2f6fd6}.st.ajuste{background:#b7791f}.st.rehacer{background:#c53030}.st.nuevo{background:#7b4fd6}
-.anim{position:absolute;right:10px;bottom:10px;background:var(--c1);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px}
-.fr h3{font-size:22px;margin-top:4px}
-.fr .pl{font-size:13px;color:var(--soft);margin:0}
-.fr .ac{font-size:15px;margin:0}
-.fr .vo{font-size:15px;font-style:italic;margin:0;padding-left:10px;border-left:3px solid var(--c1)}
-.fr .ot{font-size:13px;font-weight:600;color:var(--c1);margin:0}
-.fr .nt{font-size:13px;color:var(--soft);margin:0}
-.panel{background:var(--panel)}
-.cli .av,.cli .pend,.cli #costos,.cli .in,.cli .fhead .why{display:none}
-.cierre{background:var(--c2);color:#fff;padding-bottom:calc(clamp(28px,4vw,56px) + env(safe-area-inset-bottom,0px))}
-.cierre .lema{font:800 clamp(40px,7vw,84px)/1 "Barlow Condensed",sans-serif;max-width:16ch;margin:0}
-.cierre .lema span{color:var(--c1)}
-.cierre .txt{color:#cfcfcf;max-width:60ch;margin:16px 0 0;font-size:17px}
-.cierre .sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin:34px 0 0;padding:0;list-style:none}
-.cierre .sig li{border-top:3px solid var(--c1);padding-top:10px;font-size:15px;color:#e6e6e6}
-.cierre .sig b{display:block;color:#fff;font-size:16px}
-.cierre .pie{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:center;margin-top:44px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);font-size:14px;color:#a9a9a9}
-.cierre .pie b{color:#fff;font-weight:600}
-.cierre .pie a{color:#fff;text-decoration:none;background:rgba(255,255,255,.12);border-radius:99px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center}
-.eds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;margin-top:18px}.eds .main{grid-column:1/-1}
-.eds figure{margin:0}.eds video{width:100%;aspect-ratio:16/9;display:block;background:#000;border-radius:10px}
-.eds video.vert{aspect-ratio:9/16;width:auto;max-width:100%;max-height:78vh;margin:0 auto}
-.eds figcaption{padding-top:8px;font-size:14px}.eds b{display:block;font-size:16px}.eds span{color:var(--soft)}
-.met{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin:18px 0 28px;padding:0;list-style:none}
-.met li{border-top:3px solid var(--c1);padding-top:10px;font-size:15px}
-.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px}
-.fichas figure{margin:0}.fichas .img{aspect-ratio:4/3;background:#fff}.fichas .img img{object-fit:contain}
-.fichas figcaption{padding-top:8px;font-size:14px}.fichas b{display:block;font-size:15px}.fichas span{color:var(--soft)}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:22px;margin-top:20px}
-.kpi b{display:block;font:800 clamp(36px,5vw,54px)/1 "Barlow Condensed",sans-serif}.kpi .r b{color:var(--c1)}
-.kpi span{font-size:14px;color:var(--soft)}
-.bar{height:14px;background:var(--chip);border-radius:99px;overflow:hidden;margin-top:24px}.bar i{display:block;height:100%;background:var(--c1)}
-.barl{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:6px}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,42px)}h3{font-size:22px}
+p{margin:0}.soft{color:var(--soft)}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px;margin-top:22px}
-th{text-align:left;font-weight:600;font-size:13px;color:var(--soft);padding:8px 10px;border-bottom:2px solid var(--line)}
-td{padding:10px;border-bottom:1px solid var(--line)}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-details{margin-top:30px}summary{cursor:pointer;color:var(--soft);font-weight:500;min-height:44px;display:flex;align-items:center}
-.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px}
-.minis figure{margin:0;font-size:13px;color:var(--soft)}.minis img{width:100%;border-radius:8px;display:block;cursor:zoom-in}
-footer{color:var(--soft);font-size:13px}
-.cm{margin-top:10px}.cm textarea{width:100%;min-height:64px;font:15px/1.4 inherit;font-family:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:inherit;resize:vertical}
-.cm textarea:focus{outline:2px solid var(--c1);outline-offset:1px}.cm small{display:block;font-size:13px;color:var(--soft);min-height:18px;margin-top:2px}
-.cm.gen textarea{min-height:96px}
-.lb{position:fixed;inset:0;z-index:50;background:#070707;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(env(safe-area-inset-top,0px) + 10px) max(2vw,12px) calc(env(safe-area-inset-bottom,0px) + 12px)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red2);outline-offset:2px}
+
+/* cabecera */
+header{background:var(--red);color:#fff;padding-bottom:0}
+.top{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
+header small{font-weight:600;opacity:.85;font-size:15px}
+header h1{font-size:clamp(40px,6vw,64px);margin-top:4px}
+.kpis{display:flex;flex-wrap:wrap;gap:12px 36px}
+.kpis div{display:flex;flex-direction:column}
+.kpis b{font:700 clamp(34px,4.4vw,48px)/1 "Barlow Condensed",sans-serif}
+.kpis span{font-size:14px;opacity:.88;max-width:22ch}
+.tabs{display:flex;gap:6px;margin-top:26px}
+.tabs button{border:0;border-radius:10px 10px 0 0;padding:12px 22px;font-weight:600;font-size:16px;background:rgba(255,255,255,.14);color:#fff;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+body.v-pruebas #vTablero,body:not(.v-pruebas) #vPruebas{display:none}
+
+/* cronograma */
+.gh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline;margin-bottom:18px}
+.gantt{min-width:780px;position:relative}
+.gr{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:center;border-bottom:1px solid var(--line)}
+.gr>.l{font-weight:600;font-size:15px;padding:10px 12px 10px 0;line-height:1.25}
+.gr>.l small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.tr{position:relative;height:46px}
+.meses .tr{height:30px}.meses{border-bottom:2px solid var(--ink)}
+.mes{position:absolute;top:6px;font-weight:600;font-size:14px;padding-left:6px;border-left:1px solid var(--soft);height:24px}
+.bar{position:absolute;top:9px;height:28px;border-radius:6px;background:var(--red);color:#fff;font-size:13px;font-weight:600;padding:0 8px;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+.bar.prox{background:var(--rojo-claro);color:var(--ink)}
+.bar.hecho{background:var(--ink);color:var(--bg)}
+.hit .tr{height:var(--hh,62px)}
+.dia{position:absolute;top:8px;width:14px;height:14px;transform:translateX(-7px) rotate(45deg);background:var(--bg);border:3px solid var(--red2)}
+.dia.ok{background:var(--red2)}
+.dia.fin{width:20px;height:20px;transform:translateX(-10px) rotate(45deg);background:var(--red2)}
+.hl{position:absolute;font-size:12.5px;line-height:1.2;white-space:nowrap;color:var(--soft);margin-left:-4px}.hl.der{transform:translateX(-100%);margin-left:4px}.hl b{color:var(--ink);font-weight:600}
+.capa{position:absolute;top:0;bottom:0;pointer-events:none}
+.hoy{border-left:2px solid var(--ink)}
+.hoy span{position:absolute;top:-24px;left:-14px;font-size:12px;font-weight:700;background:var(--ink);color:var(--bg);border-radius:4px;padding:1px 6px}
+.aus{background:repeating-linear-gradient(135deg,transparent 0 6px,light-dark(rgba(163,48,30,.09),rgba(224,103,79,.14)) 6px 12px)}
+.aus span{display:none;position:absolute;top:62px;left:6px;font-size:12px;color:var(--soft);white-space:nowrap}
+.ley{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);margin-top:14px}
+.ley i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+
+/* tareas */
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media(max-width:820px){.dos{grid-template-columns:1fr}}
+.col h3{margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.col h3 span{font:500 14px Inter,sans-serif;color:var(--soft)}
+.tk{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.tk .f{font:700 20px/1 "Barlow Condensed",sans-serif;color:var(--red2)}
+.tk .f small{display:block;font:500 12px Inter,sans-serif;color:var(--soft);margin-top:3px}
+.tk .w{font-size:14px;color:var(--soft)}
+.tk.hecho .t{text-decoration:line-through;color:var(--soft)}
+.est{font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;white-space:nowrap;border:1.5px solid var(--line)}
+.est.e-en{background:var(--red);border-color:var(--red);color:#fff}
+.est.e-hecho{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.est.e-def{border-style:dashed}
+
+/* frentes */
+.pale{background:var(--pale)}
+.fr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:20px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.fc .h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.fc .q{font-size:14px;color:var(--soft)}
+.fc .when{font-size:14px;font-weight:600}
+.pzs{font-size:14px}.pzs b{font:700 22px/1 "Barlow Condensed",sans-serif;color:var(--red2)}.pzs i{display:block;height:6px;border-radius:3px;background:var(--rojo-claro);margin-top:6px;overflow:hidden}.pzs i span{display:block;height:100%;background:var(--red2)}
+.cm{margin-top:auto;padding-top:6px}
+textarea{width:100%;min-height:64px;font:16px/1.45 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+.cm small{display:block;font-size:13px;color:var(--soft);min-height:18px;margin-top:4px}
+
+.sr{position:absolute;left:-9999px}
+.hilo{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.cmt{background:var(--pale);border-radius:10px;padding:8px 12px;font-size:15px}
+.cmt .q{font-size:13px;color:var(--soft)}.cmt .q b{color:var(--ink)}
+.cmt p{margin:2px 0 0;white-space:pre-wrap}.cmt.ok p{color:var(--soft)}
+.cmt .rta{border-left:3px solid var(--red2);padding-left:8px;margin-top:6px;color:var(--ink)}
+.res{color:var(--red2);font-weight:600}
+.env{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.env .btn{margin-left:auto}
+.nom{flex:1 1 160px;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:9px 14px;min-height:44px}
+.btn:disabled{opacity:.5}
+/* preguntas */
+.pq{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px;margin-top:20px}
+.pq .fc h3{font-size:21px}
+.aviso{margin-top:14px;font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:1.5px solid var(--ink);background:transparent;border-radius:99px;padding:9px 18px;font-weight:600;font-size:15px;min-height:44px}
+
+/* pruebas */
+.vids{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:20px}
+@media(max-width:720px){.vids{grid-template-columns:1fr}}
+.vids video{width:100%;border-radius:10px;background:#000;display:block}
+.vids figure{margin:0}.vids figcaption{font-weight:600;margin-top:6px}
+.vids .v916 video{aspect-ratio:9/16;object-fit:cover;max-height:72vh}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;margin-top:20px}
+.gi{margin:0;display:flex;flex-direction:column;gap:6px}
+.ph{aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;border:0;padding:0;display:block;width:100%}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.ph:hover img{transform:scale(1.03)}
+.gi p{font-size:14px;color:var(--soft)}
+.gi details{font-size:14px}.gi summary{cursor:pointer;color:var(--soft);min-height:32px;display:flex;align-items:center}
+.mas{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:6px}
+.lb{position:fixed;inset:0;background:rgba(10,8,7,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;z-index:9}
 .lb[hidden]{display:none}
-.lb .barra{display:flex;justify-content:space-between;align-items:center;color:#eee;gap:12px}
-.lb .barra b{font:800 20px "Barlow Condensed",sans-serif}
-.lb .stage{display:grid;place-items:center;min-height:0;position:relative}
-.lb .stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
-.lb button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:99px;min-width:44px;height:44px;font-size:22px;cursor:pointer}
-.lb button:hover,.lb button:focus-visible{background:rgba(255,255,255,.26)}
-.lb .nav{position:absolute;top:50%;transform:translateY(-50%)}.lb .prev{left:4px}.lb .next{right:4px}
-.lb p{color:#c8c8c8;margin:8px auto 0;max-width:900px;text-align:center;font-size:15px}
-:focus-visible{outline:3px solid var(--c3);outline-offset:2px}
-.tabs{background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px,env(safe-area-inset-left,0px))}.tabs .wrap{display:flex;gap:6px;padding-block:12px}
-.tabs button{font:inherit;font-weight:600;font-size:16px;border:0;border-radius:99px;padding:10px 22px;background:var(--chip);color:var(--ink);cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--c1);color:#fff}
-body.t-fotos .vid{display:none!important}body:not(.t-fotos) #galeria{display:none!important}
-.gtool{display:flex;gap:6px;align-items:center;margin:0 0 18px;flex-wrap:wrap}.gtool span{font-size:14px;opacity:.75;margin-right:4px}
-.gtool button{font:inherit;font-size:14px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:6px 14px;cursor:pointer}
-.gtool button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.gal{display:grid;grid-template-columns:repeat(var(--gc,3),minmax(0,1fr));gap:22px}
-.gi{margin:0;display:flex;flex-direction:column;gap:8px}
-.gi .img{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}.gi .img img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
-.gi .img:hover img{transform:scale(1.03)}
-.gi .rk{position:absolute;left:10px;top:10px;background:var(--c3);color:#000;font-weight:700;border-radius:99px;min-width:32px;height:32px;display:grid;place-items:center;font-size:15px}
-.gi h3{margin:2px 0 0;font-size:17px}.gi .es{display:inline-block;font-size:12px;border:1px solid currentColor;border-radius:99px;padding:1px 9px;margin:0 6px 4px 0;opacity:.75}
-.gi p{margin:0;font-size:14px;opacity:.85}
-.gi details{font-size:13px;margin-top:auto}.gi summary{cursor:pointer;opacity:.75}
-.gi .vs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:8px}
-.gi .vs .img{aspect-ratio:16/9;border-radius:6px}.gi .vs small{display:block;font-size:12px;opacity:.7;margin-top:3px;line-height:1.3}
-@media(max-width:900px){.gal{--gc:2!important}}@media(max-width:600px){.gal{--gc:1!important}.gtool{display:none}}
-@media(prefers-reduced-motion:reduce){.img video{display:none}}
-</style></head><body>
-<header class="hero band" id="hero"><div class="wrap"><small id="hS">Tablero de producción</small><h1 id="hT"></h1><p id="hP"></p><div class="tags" id="hTags"></div></div></header>
-<div class="tabs" id="tabs" hidden role="tablist"><div class="wrap"><button role="tab" data-tab="video" aria-selected="true">Video</button><button role="tab" data-tab="fotos" aria-selected="false">Fotos</button></div></div>
+.lb img{max-width:100%;max-height:82vh;border-radius:6px;object-fit:contain}
+.lb p{color:#ddd;margin-top:10px;text-align:center}
+.lb button{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:99px;width:48px;height:48px;font-size:24px}
+.lb .x{top:14px;right:14px}.lb .a{left:10px;top:50%}.lb .b{right:10px;top:50%}
+footer{font-size:14px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){.ph img{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<div class="top">
+<div><small>Tablero de trabajo</small><h1>Bermejo</h1></div>
+<div class="kpis" id="kpis"></div>
+</div>
+<div class="tabs" role="tablist"><button role="tab" id="t-tablero" aria-selected="true">Tablero</button><button role="tab" id="t-pruebas" aria-selected="false">Pruebas iniciales</button></div>
+</div></header>
 
-<nav><div class="wrap"><a href="#edicion">Edición</a><a href="#storyboard">Storyboard</a><a href="#referencias">Referencias</a></div></nav>
-<section class="band" id="galeria" hidden><div class="wrap"><h2 id="galT"></h2><p class="why" id="galP"></p>
-<div class="gtool" id="gtool"><span>Ver de a</span><button data-c="1" aria-pressed="false">1</button><button data-c="2" aria-pressed="false">2</button><button data-c="3" aria-pressed="true">3</button></div><div class="gal" id="gal"></div></div></section>
-<section class="band" id="edicion" hidden><div class="wrap"><h2>Edición</h2><div class="eds" id="eds"></div></div></section>
-<section class="band" id="storyboard"><div class="wrap" id="board"></div></section>
-<section class="band panel" id="referencias"><div class="wrap"><h2>Referencias y método</h2><ul class="met" id="met"></ul><div class="fichas" id="fichas"></div></div></section>
+<main id="vTablero">
+<section class="band"><div class="wrap">
+<div class="gh"><h2>Del arranque a la apertura</h2><p class="soft">Cronograma propuesto para revisar juntos. Las barras claras todavía no arrancaron.</p></div>
+<div class="scroll"><div class="gantt" id="gantt"></div></div>
+<div class="ley"><span><i style="background:var(--red)"></i>En curso</span><span><i style="background:var(--rojo-claro)"></i>Próximo</span><span><i style="background:var(--ink)"></i>Hecho</span><span id="leyAus"></span></div>
+</div></section>
 
-<footer class="band cierre" id="cierre"><div class="wrap"><p class="lema" id="lema"></p><p class="txt" id="cTxt"></p><ul class="sig" id="sig"></ul>
-<div class="pie"><span id="pie"></span><a href="#hero">Volver arriba ↑</a></div></div></footer>
-<div class="lb" id="lb" hidden><div class="barra"><b id="lbT"></b><button id="lbX" aria-label="Cerrar">×</button></div>
-<div class="stage"><img id="lbI" alt=""><button class="nav prev" id="lbP" aria-label="Anterior">‹</button><button class="nav next" id="lbN" aria-label="Siguiente">›</button></div><p id="lbC"></p></div>
-<script id="data" type="application/json">{"titulo": "Bermejo", "pieza": "Del corte al antojo", "bajada": "", "tags": [], "fases": {"1": "01 · Preparación", "2": "02 · A la parrilla", "3": "03 · La vuelta", "4": "04 · El antojo"}, "metodo": ["Producto fiel: antes de animar fijamos una imagen maestra cruda y otra cocida del asado banderita, con su forma, grosor y huesitos. Cada plano se genera y se revisa contra ellas.", "Continuidad de rodaje real: la misma tabla, la misma parrilla y la misma tira de plano a plano, con cortes por movimiento y en registro como en el guion.", "Luz cálida lateral, profundidad de campo corta, cámara lenta en los gestos y el sonido de la toma: sal, chisporroteo y cuchillo sobre madera."], "cierre": {"lema": "Del corte al *antojo*.", "texto": "Esta pieza muestra el método completo: anatomía fiel del producto, continuidad entre planos y terminación de comercial gastronómico.", "siguiente": []}, "firma": "", "vista": {"compacta": true, "secciones": ["edicion"]}, "galeria": {"titulo": "Set de cortes argentinos", "intro": "Tocá una para verla grande y pasá con las flechas. Debajo de cada una, más tomas.", "items": [{"img": "sb/f-parrillada-v3.jpg", "titulo": "Parrillada en tabla", "escena": ["mesa", "tabla", "vino", "mano"], "nota": "Tira con hueso, chorizo, morcilla, mollejas, chinchulines y chimichurri.", "versiones": [{"img": "sb/f-parrillada-v4.jpg"}, {"img": "sb/f-tira-v1.jpg"}]}, {"img": "sb/f-bife-v3.jpg", "titulo": "Bife de chorizo", "escena": ["tabla", "corte", "vino"], "nota": "Mano cortando, centro rosado parejo y la grasa dorada.", "versiones": [{"img": "sb/f-bife-v4.jpg"}, {"img": "sb/f-bife-v1.jpg"}]}, {"img": "sb/f-ojo-v5.jpg", "titulo": "Ojo de bife", "escena": ["mesa", "corte", "vino", "pan"], "nota": "Sin hueso, servido en plato, alguien cortando, con pan y vino.", "versiones": [{"img": "sb/f-ojo-v6.jpg"}, {"img": "sb/f-ojo-v4.jpg"}, {"img": "sb/f-ojo-v3.jpg"}, {"img": "sb/f-ojo-v1.jpg"}]}, {"img": "sb/f-mollejas-v3.jpg", "titulo": "Mollejas a la provenzal", "escena": ["mesa", "tenedor", "vino"], "nota": "Cazuela, ajo y perejil, el tenedor pinchando una.", "versiones": [{"img": "sb/f-mollejas-v1.jpg"}, {"img": "sb/f-mollejas-v4.jpg"}, {"img": "sb/f-mollejas-v2.jpg"}]}, {"img": "sb/f-provoleta-v5.jpg", "titulo": "Provoleta", "escena": ["mesa", "mano", "vino", "pan"], "nota": "En provoletera, mojando pan en el queso, con vino.", "versiones": [{"img": "sb/f-provoleta-v6.jpg"}, {"img": "sb/f-provoleta-v3.jpg"}, {"img": "sb/f-provoleta-v4.jpg"}, {"img": "sb/f-provoleta-v1.jpg"}]}, {"img": "sb/f-choripan-v6.jpg", "titulo": "Choripán", "escena": ["junto a la parrilla", "mano", "chimichurri"], "nota": "Chorizo abierto en el pan con chimichurri, en la mano, la parrilla detrás.", "versiones": [{"img": "sb/f-choripan-v5.jpg"}, {"img": "sb/f-chorizo-v3.jpg"}, {"img": "sb/f-chorizo-v4.jpg"}, {"img": "sb/f-achuras-v2.jpg"}, {"img": "sb/f-achuras-v1.jpg"}]}, {"img": "sb/f-chinchulines-v4.jpg", "titulo": "Chinchulines", "escena": ["parrilla", "pinza"], "nota": "Anillos crocantes, la pinza dándolos vuelta.", "versiones": [{"img": "sb/f-chinchulines-v3.jpg"}]}, {"img": "sb/f-entrana-v6.jpg", "titulo": "Entraña", "escena": ["parrilla", "pinza"], "nota": "Larga y finita sobre la parrilla, como es una entraña.", "versiones": [{"img": "sb/f-entrana-v5.jpg"}, {"img": "sb/f-entrana-v3.jpg"}, {"img": "sb/f-entrana-v2.jpg"}, {"img": "sb/f-entrana-v4.jpg"}, {"img": "sb/f-entrana-v1.jpg"}]}, {"img": "sb/f-tira-v6.jpg", "titulo": "Asado de tira servido", "escena": ["mesa", "vino", "ensalada"], "nota": "Porción en plato con chimichurri, vino y ensalada.", "versiones": [{"img": "sb/f-tira-v5.jpg"}, {"img": "sb/f-tira-v3.jpg"}, {"img": "sb/f-tira-v4.jpg"}]}, {"img": "sb/f-vacio-v5.jpg", "titulo": "Bife ancho", "escena": ["tabla", "corte", "chimichurri"], "nota": "Cortándose en tabla, con chimichurri.", "versiones": [{"img": "sb/f-vacio-v6.jpg"}, {"img": "sb/f-vacio-v4.jpg"}, {"img": "sb/f-vacio-v3.jpg"}, {"img": "sb/f-vacio-v1.jpg"}, {"img": "sb/f-vacio-v2.jpg"}]}]}, "planos": [], "fichas": [], "edicion": [{"archivo": "export/banderita-v11.mp4", "titulo": "Video 16:9", "poster_s": 6.0, "src": "clips/ed-banderita-v11.mp4", "poster": "sb/ed-banderita-v11.jpg"}, {"archivo": "export/banderita-v11-9x16.mp4", "titulo": "Reel 9:16", "poster_s": 6.0, "src": "clips/ed-banderita-v11-9x16.mp4", "poster": "sb/ed-banderita-v11-9x16.jpg"}], "portada": null, "fecha": "15/12/2026 19:41", "cliente": true, "etiqueta": "Tablero de producción"}</script>
+<section class="band pale"><div class="wrap">
+<h2>Próximos pasos</h2>
+<div class="dos" style="margin-top:20px"><div class="col" id="c-nos"></div><div class="col" id="c-ustedes"></div></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Frentes de trabajo</h2>
+<p class="soft" style="margin-top:6px">Todo lo que entregamos hasta la apertura: cada frente con sus piezas, su estado, quién lo lleva y un lugar para comentar.</p>
+<div class="fr" id="frentes"></div>
+</div></section>
+
+<section class="band pale"><div class="wrap">
+<h2>Lo que necesitamos definir</h2>
+<div class="pq" id="preguntas"></div>
+<div class="fc" style="margin-top:18px"><h3>Comentario general</h3><div class="cm" data-id="general"></div></div>
+<div class="aviso" id="aviso" hidden><span id="avisoT"></span><button class="btn" id="copiar" type="button" hidden>Copiar</button></div>
+</div></section>
+</main>
+
+<main id="vPruebas">
+<section class="band"><div class="wrap">
+<h2>Pruebas iniciales</h2>
+<p class="soft" style="margin-top:6px">Lo que hicimos antes de arrancar: el reel «Asado banderita» y un primer set de cortes.</p>
+<div class="vids" id="vids"></div>
+<div class="gal" id="gal"></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap" id="pie"></div></footer>
+<div class="lb" id="lb" hidden><img id="lbI" alt=""><p id="lbT"></p><button class="x" id="lbX" aria-label="Cerrar">×</button><button class="a" id="lbA" aria-label="Anterior">‹</button><button class="b" id="lbB" aria-label="Siguiente">›</button></div>
+
+<script src="datos.js"></script><script src="pruebas.js"></script>
 <script>
 {
-const D=JSON.parse(document.getElementById("data").textContent);
+const T=window.TABLERO,P=window.PRUEBAS,$=id=>document.getElementById(id);
 const E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const $=id=>document.getElementById(id);
-const EST={ok:"Aprobado",revisar:"Para tu OK",ajuste:"Ajuste chico",rehacer:"Rehacer",nuevo:"Nuevo",pendiente:"Pendiente"};
-if(D.cliente){document.body.classList.add("cli");$("hS").textContent=D.etiqueta||"Storyboard";}
-{const c=D.cierre||{};
-$("lema").innerHTML=c.lema?E(c.lema).replace(/\*(.+?)\*/g,"<span>$1</span>"):E(D.titulo);
-$("cTxt").textContent=c.texto||"";
-$("sig").innerHTML=(c.siguiente||[]).map(x=>`<li><b>${E(x[0])}</b>${E(x[1])}</li>`).join("");
-$("pie").innerHTML=[D.firma?`<b>${E(D.firma)}</b>`:"",E(D.titulo)+(D.pieza?" · "+E(D.pieza):""),E(D.fecha.slice(0,10))].filter(Boolean).join(" · ");}
-const usd=n=>"USD "+Number(n||0).toLocaleString("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fecha=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const hoy=new Date();hoy.setHours(0,0,0,0);
+const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const DIA=["dom","lun","mar","mié","jue","vie","sáb"];
+const corta=s=>{const d=fecha(s);return d.getDate()+"/"+(d.getMonth()+1)};
+const dias=(a,b)=>Math.round((b-a)/864e5);
+const cls=e=>e==="hecho"?"e-hecho":e==="en curso"?"e-en":e==="a definir"?"e-def":"";
 
-if(D.portada)$("hero").style.backgroundImage=`url("${D.portada.replace(".jpg","-hd.jpg")}")`;
-$("hT").innerHTML=`${E(D.titulo)}${D.pieza?`<span>${E(D.pieza)}</span>`:""}`;
-$("hP").textContent=D.bajada||"";
-$("hTags").innerHTML=(D.tags||[]).map(t=>`<span>${E(t)}</span>`).join("");
-if(D.vista&&D.vista.compacta){document.body.classList.add("compacta");const ok=new Set(["galeria",...(D.vista.secciones||[])]);
-document.querySelectorAll("body > section, body > nav, body > footer").forEach(el=>{if(!ok.has(el.id))el.classList.add("fuera")});
-if(!D.bajada)$("hP").classList.add("fuera");if(!(D.tags||[]).length)$("hTags").classList.add("fuera");}
+// cabecera
+const ap=fecha(T.apertura),falta=dias(hoy,ap);
+const prox=T.hitos.find(h=>h.estado!=="hecho"&&fecha(h.f)>=hoy);
+$("kpis").innerHTML=`<div><b>${falta>0?falta:"¡Hoy!"}</b><span>${falta>0?"días para la apertura del 1 de marzo":"apertura del primer local"}</span></div>`+
+(prox?`<div><b>${E(corta(prox.f))}</b><span>${E(prox.t)}</span></div>`:"")+
+(()=>{const pz=T.frentes.filter(f=>f.piezas),h=pz.reduce((a,f)=>a+f.piezas[0],0),t=pz.reduce((a,f)=>a+f.piezas[1],0);return `<div><b>${h}/${t}</b><span>piezas entregadas</span></div>`})();
 
+// cronograma
+const t0=fecha(T.desde),t1=fecha(T.hasta),tot=dias(t0,t1);
+const x=s=>Math.max(0,Math.min(100,dias(t0,fecha(s))/tot*100));
+const meses=[];for(let d=new Date(t0.getFullYear(),t0.getMonth(),1);d<=t1;d=new Date(d.getFullYear(),d.getMonth()+1,1)){const p=Math.max(0,dias(t0,d)/tot*100);meses.push(`<span class="mes" style="left:${p}%">${MES[d.getMonth()]}${d.getMonth()===0?" "+d.getFullYear():""}</span>`)}
+const est=b=>fecha(b.h)<hoy?"hecho":fecha(b.d)<=hoy?"":"prox";
+let g=`<div class="gr meses"><div class="l"></div><div class="tr">${meses.join("")}</div></div>`;
+{const tw=Math.max(590,$("gantt").clientWidth)-190,nom=h=>h.t.split(" · ")[0].replace(" (a confirmar)","");
+const nv=[];const lab=T.hitos.map(h=>{const p=x(h.f),der=p>80,w=(corta(h.f).length+nom(h).length+1)*7+16,a=der?p/100*tw-w:p/100*tw,z=a+w;let n=0;while(nv[n]&&nv[n].some(r=>a<r[1]&&z>r[0]))n++;(nv[n]=nv[n]||[]).push([a,z]);return[n,der]});
+const hh=34+(Math.max(...lab.map(l=>l[0]))+1)*20;
+g+=`<div class="gr hit"><div class="l">Hitos</div><div class="tr" style="--hh:${hh}px">${T.hitos.map((h,i)=>`<i class="dia${h.estado==="hecho"?" ok":""}${h.f===T.apertura?" fin":""}" style="left:${x(h.f)}%" title="${E(h.t)}"></i><span class="hl${lab[i][1]?" der":""}" style="left:${x(h.f)}%;top:${30+lab[i][0]*20}px"><b>${E(corta(h.f))}</b> ${E(nom(h))}</span>`).join("")}</div></div>`;}
+g+=T.frentes.map(f=>`<div class="gr"><div class="l">${E(f.titulo)}</div><div class="tr">${f.barras.map(b=>`<span class="bar ${est(b)}" style="left:${x(b.d)}%;width:${Math.max(1.6,x(b.h)-x(b.d)+100/tot)}%" title="${E(b.t)} · ${E(corta(b.d))} al ${E(corta(b.h))}">${x(b.h)-x(b.d)>4?E(b.t):""}</span>`).join("")}</div></div>`).join("");
+g+=`<div class="capa" style="left:190px;right:0;top:0;bottom:0">${T.ausencias.map(a=>`<div class="capa aus" style="left:${x(a.d)}%;width:${x(a.h)-x(a.d)}%"><span>${E(a.t)}</span></div>`).join("")}${hoy>=t0&&hoy<=t1?`<div class="capa hoy" style="left:${dias(t0,hoy)/tot*100}%"><span>hoy</span></div>`:""}</div>`;
+$("gantt").innerHTML=g;
+$("leyAus").innerHTML=T.ausencias.map(a=>`<i class="aus" style="border:1px solid var(--line)"></i>${E(a.t)} · ${E(corta(a.d))} al ${E(corta(a.h))}`).join(" ");
 
-const P=D.planos||[],pasos=D.pasos||[];
+// tareas
+const col=(lado,tit)=>{const ts=T.tareas.filter(t=>t.lado===lado).sort((a,b)=>a.f.localeCompare(b.f));
+return `<h3>${tit}<span>${ts.filter(t=>t.estado!=="hecho").length} pendientes</span></h3>`+ts.map(t=>{const d=fecha(t.f),venc=d<hoy&&t.estado!=="hecho";
+return `<div class="tk${t.estado==="hecho"?" hecho":""}"><div class="f">${E(corta(t.f))}<small>${DIA[d.getDay()]}</small></div><div><div class="t">${E(t.t)}</div><div class="w">${E(t.quien)}${venc?" · atrasada":""}</div></div>${t.estado?`<span class="est ${cls(t.estado)}">${E(t.estado)}</span>`:""}</div>`}).join("")};
+$("c-nos").innerHTML=col("nos","Nosotros");$("c-ustedes").innerHTML=col("ustedes","Ustedes");
 
+// frentes
+$("frentes").innerHTML=T.frentes.map(f=>{const d=f.barras[0].d,h=f.barras[f.barras.length-1].h;
+return `<article class="fc"><div class="h"><h3>${E(f.titulo)}</h3><span class="est ${cls(f.estado)}">${E(f.estado)}</span></div><p>${E(f.que)}</p>${f.piezas?`<div class="pzs"><div><b>${E(f.piezas[0])}</b> de ${E(f.piezas[1])} ${E(f.piezas[2])}</div><i><span style="width:${f.piezas[0]/f.piezas[1]*100}%"></span></i></div>`:""}<p class="when">${E(corta(d))} al ${E(corta(h))} · <span class="soft" style="font-weight:400">${E(f.quien)}</span></p><div class="cm" data-id="frente-${E(f.id)}"></div></article>`}).join("");
 
-const EDS=D.edicion||[];
-if(EDS.length){$("edicion").hidden=false;$("eds").innerHTML=EDS.map((e,i)=>`<figure data-ed="${i}"${i?"":' class="main"'}><video${/9x16|vertical/i.test(e.src)?' class="vert"':""} src="${E(e.src)}" poster="${E(e.poster||"")}" controls playsinline preload="metadata"></video><figcaption><b>${E(e.titulo)}</b>${e.nota?`<span>${E(e.nota)}</span>`:""}</figcaption></figure>`).join("");}
+// preguntas
+$("preguntas").innerHTML=T.preguntas.map(p=>`<article class="fc"><h3>${E(p.t)}</h3><p class="q">${E(p.d)}</p><div class="cm" data-id="pregunta-${E(p.id)}"></div></article>`).join("");
 
+$("pie").textContent=`Bermejo · tablero de trabajo · actualizado el ${corta(T.actualizado)}`;
+
+// comentarios: se guardan en la planilla de Google (T.comentariosURL). Cada envío es una fila nueva: queda el historial.
+const URLC=(T.comentariosURL||"").trim();
+const cajas=[...document.querySelectorAll(".cm[data-id]")];
+const tit=el=>(el.closest(".fc")?.querySelector("h3")?.textContent||"").trim();
+const hora=ts=>new Date(ts).toLocaleString("es-AR",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});
+const LSN="bermejo-tablero-nombre";
+let nombre="";try{nombre=localStorage.getItem(LSN)||""}catch(e){}
+let todos=[];
+const pintaNombre=()=>document.querySelectorAll(".cm .nom").forEach(n=>{n.hidden=!!nombre});
+cajas.forEach(c=>{const id=c.dataset.id;
+c.innerHTML=`<div class="hilo" id="h-${id}"></div><label for="cm-${id}" class="sr">Comentario: ${E(tit(c))}</label><textarea id="cm-${id}" placeholder="${id.startsWith("pregunta")?"Tu respuesta…":"Tu comentario…"}"></textarea>
+<div class="env"><input class="nom" id="nm-${id}" type="text" placeholder="Tu nombre" autocomplete="name"><button class="btn" type="button" id="b-${id}">Enviar</button></div><small id="m-${id}"></small>`;
+$("b-"+id).onclick=()=>enviar(id,tit(c));});
+pintaNombre();
+const msg=(id,t)=>{const m=$("m-"+id);if(m)m.textContent=t};
+const pintaHilos=()=>cajas.forEach(c=>{const id=c.dataset.id,h=$("h-"+id),cs=todos.filter(x=>x.caja===id);
+h.innerHTML=cs.map(x=>`<div class="cmt${x.estado==="resuelto"?" ok":""}"><div class="q"><b>${E(x.nombre)}</b> · ${E(hora(x.fecha))}${x.estado==="resuelto"?' · <span class="res">resuelto</span>':""}</div><p>${E(x.texto)}</p>${x.respuesta?`<p class="rta">${E(x.respuesta)}</p>`:""}</div>`).join("")});
+const cargar=()=>URLC?fetch(URLC).then(r=>r.json()).then(d=>{if(d&&d.ok){todos=d.comentarios||[];pintaHilos()}}).catch(()=>{}):Promise.resolve();
+const enviar=(id,titulo)=>{const el=$("cm-"+id),texto=el.value.trim();
+if(!nombre){const n=$("nm-"+id).value.trim();if(!n){msg(id,"Poné tu nombre para que sepamos quién comenta.");$("nm-"+id).focus();return}nombre=n;try{localStorage.setItem(LSN,n)}catch(e){}pintaNombre()}
+if(!texto){msg(id,"Escribí algo antes de enviar.");return}
+if(!URLC){msg(id,"Los comentarios todavía no están conectados. Copialo y mandalo por WhatsApp.");return}
+const b=$("b-"+id);b.disabled=true;msg(id,"Enviando…");
+fetch(URLC,{method:"POST",body:JSON.stringify({caja:id,titulo,nombre,texto})}).then(r=>r.json()).then(d=>{if(!d.ok)throw 0;
+el.value="";msg(id,"Enviado. ¡Gracias!");todos.push({caja:id,nombre,texto,fecha:new Date().toISOString(),estado:"abierto"});pintaHilos();cargar()})
+.catch(()=>msg(id,"No se pudo enviar. Probá de nuevo en un rato.")).finally(()=>{b.disabled=false})};
+if(!URLC){$("aviso").hidden=false;$("avisoT").textContent="Los comentarios todavía no están conectados.";$("copiar").hidden=true}
+cargar();setInterval(()=>{if(!document.hidden)cargar()},60000);
+
+// pruebas iniciales
 const LB=[];
-const fases={};P.forEach(p=>(fases[p.fase]=fases[p.fase]||[]).push(p));
-$("board").innerHTML=Object.keys(fases).sort().map(f=>{
-const ps=fases[f].sort((a,b)=>String(a.tiempo).localeCompare(String(b.tiempo)));
-const hechos=ps.filter(p=>p.img).length;
-return `<div class="fhead"><h2>${E((D.fases||{})[f]||"Fase "+f)}</h2><p class="why">${hechos} de ${ps.length} cuadros</p></div><div class="board">`+ps.map(p=>{
-let media;
-if(p.img){const k=LB.push({src:p.img.replace(".jpg","-hd.jpg"),t:`${p.id} · ${p.titulo} · ${p.tiempo}`,c:p.accion})-1;
-media=p.clip?`<video src="${E(p.clip)}" poster="${E(p.img)}" autoplay muted loop playsinline></video><span class="anim">Animado</span>`:`<img src="${E(p.img)}" alt="${E(p.titulo)}" loading="lazy">`;
-media=`<div class="img z" data-k="${k}" tabindex="0" role="button" aria-label="Ver ${E(p.id)} en grande">${media}`;}
-else media=`<div class="img"><div class="vacio">${E(p.plano)}</div>`;
-return `<article class="fr" data-id="${E(p.id)}">${media}<span class="badge">${E(p.id)}</span><span class="t">${E(p.tiempo)}</span>${p.estado?`<span class="st ${E(p.estado)}">${E(EST[p.estado]||p.estado)}</span>`:""}</div>
-<h3>${E(p.titulo)}</h3><p class="pl">${E(p.plano)}${(p.versiones||0)>1?` · ${p.versiones} versiones`:""}</p><p class="ac">${E(p.accion)}</p>
-${p.vo?`<p class="vo">«${E(p.vo)}»</p>`:""}${p.pantalla?`<p class="ot">En pantalla: ${E(p.pantalla)}</p>`:""}${p.nota?`<p class="nt">${E(p.nota)}</p>`:""}${p.nota_clip?`<p class="nt">${E(p.nota_clip)}</p>`:""}</article>`}).join("")+"</div>"}).join("");
-
-if(D.galeria&&(D.galeria.items||[]).length){const G=D.galeria;$("galeria").hidden=false;$("tabs").hidden=false;
-$("galT").textContent=G.titulo||"Fotos";$("galP").textContent=G.intro||"";
-const mains=G.items.filter(f=>f.img).map(f=>LB.push({src:f.img.replace(".jpg","-hd.jpg"),t:(f.rank?f.rank+". ":"")+f.titulo,c:f.nota,g:"fotos"})-1);
-$("gal").innerHTML=G.items.filter(f=>f.img).map((f,i)=>{const k=mains[i];const vs=(f.versiones||[]).filter(v=>v.img);
-const kv=vs.map(v=>LB.push({src:v.img.replace(".jpg","-hd.jpg"),t:f.titulo+" · "+(v.titulo||(D.cliente?"otra toma":"descarte")),c:v.nota,g:"v"+i})-1);
-return `<figure class="gi"><div class="img z" data-k="${k}" tabindex="0" role="button" aria-label="Ver ${E(f.titulo)} en grande"><img src="${E(f.img)}" alt="${E(f.titulo)}" loading="lazy">${f.rank?`<span class="rk">${E(f.rank)}</span>`:""}</div>
-<h3>${E(f.titulo)}</h3><div>${(f.escena||[]).map(t=>`<span class="es">${E(t)}</span>`).join("")}</div><p>${E(f.nota||"")}</p>
-${vs.length?`<details><summary>${D.cliente?"Más tomas":"Descartes de esta foto"} (${vs.length})</summary><div class="vs">${vs.map((v,j)=>`<div><div class="img z" data-k="${kv[j]}" tabindex="0" role="button" aria-label="Ver otra toma en grande"><img src="${E(v.img)}" alt="" loading="lazy"></div><small>${E(v.nota||"")}</small></div>`).join("")}</div></details>`:""}</figure>`}).join("");
-const setC=c=>{$("gal").style.setProperty("--gc",c);document.querySelectorAll("#gtool button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.c==c)))};
-document.querySelectorAll("#gtool button").forEach(b=>b.onclick=()=>setC(b.dataset.c));
-document.querySelectorAll("body > section, body > nav").forEach(el=>{if(el.id!=="galeria")el.classList.add("vid")});
-const tab=t=>{document.body.classList.toggle("t-fotos",t==="fotos");document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===t)));
-if(location.hash!=="#"+t)history.replaceState(null,"","#"+t)};
-document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{tab(b.dataset.tab);$("tabs").scrollIntoView({block:"start"})});
-tab(location.hash==="#fotos"?"fotos":"video");}
-
-$("met").innerHTML=(D.metodo||[]).map(m=>`<li>${E(m)}</li>`).join("");
-$("fichas").innerHTML=(D.fichas||[]).filter(f=>f.img).map(f=>{const k=LB.push({src:f.img.replace(".jpg","-hd.jpg"),t:f.titulo,c:f.nota})-1;
-return `<figure><div class="img z" data-k="${k}" tabindex="0" role="button" aria-label="Ver ${E(f.titulo)} en grande"><img src="${E(f.img)}" alt="${E(f.titulo)}" loading="lazy"></div><figcaption><b>${E(f.titulo)}</b><span>${E(f.nota)}</span></figcaption></figure>`}).join("");
-
-
-
-
-
-const lb=$("lb");let cur=0;
-const show=i=>{cur=(i+LB.length)%LB.length;const x=LB[cur];$("lbI").src=x.src;$("lbT").textContent=x.t;$("lbC").textContent=x.c||"";lb.hidden=false;};
-document.querySelectorAll("[data-k]").forEach(el=>{el.addEventListener("click",()=>show(+el.dataset.k));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show(+el.dataset.k)}})});
-$("lbX").onclick=()=>lb.hidden=true;
+$("vids").innerHTML=P.videos.map(v=>`<figure class="${/9:16/.test(v.titulo)?"v916":""}"><video src="${E(v.src)}" poster="${E(v.poster)}" controls playsinline preload="metadata"></video><figcaption>${E(v.titulo)}</figcaption></figure>`).join("");
+$("gal").innerHTML=P.fotos.map((f,i)=>{const k=LB.push({src:f.img.replace(".jpg","-hd.jpg"),t:f.titulo,g:"f"})-1;const ks=f.mas.map(m=>LB.push({src:m.replace(".jpg","-hd.jpg"),t:f.titulo+" · otra toma",g:"m"+i})-1);
+return `<figure class="gi"><button class="ph" data-k="${k}" aria-label="Ver ${E(f.titulo)} en grande"><img src="${E(f.img)}" alt="${E(f.titulo)}" loading="lazy"></button><h3>${E(f.titulo)}</h3><p>${E(f.nota)}</p>${f.mas.length?`<details><summary>Más tomas (${f.mas.length})</summary><div class="mas">${f.mas.map((m,j)=>`<button class="ph" data-k="${ks[j]}" aria-label="Ver otra toma"><img src="${E(m)}" alt="" loading="lazy"></button>`).join("")}</div></details>`:""}</figure>`}).join("");
+let cur=0;const lb=$("lb");
+const show=i=>{cur=i;$("lbI").src=LB[i].src;$("lbT").textContent=LB[i].t;lb.hidden=false};
 const step=d=>{let j=cur;for(let n=0;n<LB.length;n++){j=(j+d+LB.length)%LB.length;if(LB[j].g===LB[cur].g)break}show(j)};
-$("lbP").onclick=e=>{e.stopPropagation();step(-1)};$("lbN").onclick=e=>{e.stopPropagation();step(1)};
-lb.addEventListener("click",e=>{if(e.target===lb||e.target.classList.contains("stage"))lb.hidden=true;});
-addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")lb.hidden=true;if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);});
-let sx=0;lb.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
-lb.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)step(d<0?1:-1);});
+document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>show(+b.dataset.k));
+$("lbX").onclick=()=>lb.hidden=true;$("lbA").onclick=()=>step(-1);$("lbB").onclick=()=>step(1);
+lb.addEventListener("click",e=>{if(e.target===lb)lb.hidden=true});
+addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")lb.hidden=true;if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+let sx=0;lb.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});lb.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)step(d<0?1:-1)});
+
+// pestañas
+const vista=v=>{document.body.classList.toggle("v-pruebas",v==="pruebas");$("t-tablero").setAttribute("aria-selected",String(v!=="pruebas"));$("t-pruebas").setAttribute("aria-selected",String(v==="pruebas"));
+if(location.hash!=="#"+v&&(location.hash||v!=="tablero"))history.replaceState(null,"","#"+v)};
+$("t-tablero").onclick=()=>vista("tablero");$("t-pruebas").onclick=()=>vista("pruebas");
+addEventListener("hashchange",()=>vista(location.hash==="#pruebas"?"pruebas":"tablero"));
+vista(location.hash==="#pruebas"?"pruebas":"tablero");
 }
-</script></body></html>
+</script>
+</body>
+</html>
