@@ -10,7 +10,7 @@ window.TABLERO = {
 
   hitos: [
     { f: "2026-12-16", t: "Arranque", estado: "hecho" },
-    { f: "2026-12-18", t: "Reunión de tablero y cronograma · 9 a 10 h" },
+    { f: "2026-12-18", t: "Reunión de tablero y cronograma · 9 a 10 h", estado: "hecho" },
     { f: "2026-12-21", t: "Llega la carne a San Fernando" },
     { f: "2027-01-05", t: "Inducción de marca + briefing (a confirmar)" },
     { f: "2027-01-22", t: "Guion de origen y styling aprobados" },
@@ -62,13 +62,13 @@ window.TABLERO = {
 
   // lado: "nos" (Salva y Ale) o "ustedes" (equipo de marca y Bermejo)
   tareas: [
-    { t: "Confirmar parrillero y lugar en heladeras y freezer de la parrilla vecina", quien: "Ale · en la reunión", lado: "nos", f: "2026-12-18", estado: "en curso" },
+    { t: "Confirmar parrillero y lugar en heladeras y freezer de la parrilla vecina", quien: "Ale", lado: "nos", f: "2026-12-18", estado: "hecho" },
     { t: "Mandar el Excel con el listado de cortes", quien: "Alejandra", lado: "ustedes", f: "2026-12-16", estado: "hecho" },
     { t: "Mandar el mail para el alta de proveedor", quien: "Ale", lado: "nos", f: "2026-12-16", estado: "hecho" },
-    { t: "Indicar qué cortes van por duplicado", quien: "Ale · en la reunión", lado: "nos", f: "2026-12-18", estado: "en curso" },
+    { t: "Indicar qué cortes van por duplicado", quien: "Ale", lado: "nos", f: "2026-12-18", estado: "hecho" },
     { t: "Confirmar con Fernando cantidades y envío del 21", quien: "Alejandra · después de la reunión", lado: "ustedes", f: "2026-12-18" },
     { t: "Gestionar el alta de proveedor", quien: "Alejandra", lado: "ustedes", f: "2026-12-18", estado: "en curso" },
-    { t: "Tablero de trabajo y cronograma", quien: "Salva y Ale", lado: "nos", f: "2026-12-18", estado: "en curso" },
+    { t: "Tablero de trabajo y cronograma", quien: "Salva y Ale", lado: "nos", f: "2026-12-18", estado: "hecho" },
     { t: "Peso total del envío en kg, para prever el frío", quien: "A definir", lado: "ustedes", f: "2026-12-18" },
     { t: "Mandar el video de referencia del campo", quien: "Alejandra", lado: "ustedes", f: "2026-12-16", estado: "hecho" },
     { t: "Conseguir conservadoras de telgopor", quien: "Salva", lado: "nos", f: "2026-12-21" },
