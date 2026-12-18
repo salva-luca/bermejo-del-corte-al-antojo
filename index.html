@@ -115,8 +115,16 @@ body.v-pruebas #vTablero,body:not(.v-pruebas) #vPruebas{display:none}
 .cm-h .ab{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:600;color:var(--red2);font-size:13px}
 .cm-h .ab.cero{color:var(--soft);font-weight:400}
 textarea{width:100%;min-height:46px;height:46px;font:15px/1.45 Inter,sans-serif;color:var(--ink);background:rgba(0,0,0,.28);border:1px dashed #4a3a2e;border-radius:6px;padding:11px 12px;resize:none;transition:height .15s}
-.comp:focus-within textarea,.comp.lleno textarea{height:92px;border-style:solid;border-color:var(--oro);resize:vertical}
-.comp .env{display:none}.comp:focus-within .env,.comp.lleno .env{display:flex}
+.comp textarea,.rf textarea{height:84px;border-style:solid;border-color:var(--oro);resize:vertical}
+.comp,.rf{margin-top:4px}.rf{grid-column:2}
+.nuevo{display:block;width:100%;text-align:left;border:1px dashed #4a3a2e;background:transparent;color:var(--oro);border-radius:6px;padding:10px 14px;font-weight:600;font-size:14px;min-height:44px}
+.nuevo:hover{border-color:var(--oro);background:rgba(217,180,138,.05)}
+.nuevo[hidden]{display:none}
+.acc{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 18px}
+.lnk{background:none;border:0;padding:4px 0;font-size:13px;font-weight:600;color:var(--soft);min-height:32px}
+.lnk:hover{color:var(--ink)}.lnk.chk{color:var(--oro)}.cmt.ok .lnk.chk{color:var(--soft)}
+.rs{grid-column:2;display:flex;flex-direction:column;gap:8px;margin-top:2px}.rs:empty{display:none}
+.env{display:flex;align-items:center}
 .cm small{display:block;font-size:13px;color:var(--soft);margin-top:4px}.cm small:empty{display:none}
 .sr{position:absolute;left:-9999px}
 .hilo{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
@@ -127,8 +135,8 @@ textarea{width:100%;min-height:46px;height:46px;font:15px/1.45 Inter,sans-serif;
 .globo .q{font-size:12.5px;color:var(--soft);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}.globo .q b{color:var(--ink);font-size:13.5px}
 .globo p{margin:3px 0 0;white-space:pre-wrap;font-size:15px;color:var(--ink)}
 .res{margin-left:auto;font-size:11.5px;font-weight:600;color:#0c0a09;background:var(--oro);border-radius:99px;padding:1px 8px}
-.rta{grid-column:2;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;margin-top:4px}
-.rta .av{width:24px;height:24px;line-height:24px;font-size:9.5px;letter-spacing:-.02em;background:var(--red);color:#fff}
+.rta{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;margin-top:4px}
+.rta .av{width:24px;height:24px;line-height:24px;font-size:11px}.av.sa{background:var(--red);color:#fff;font-size:9.5px;letter-spacing:-.02em}
 .rta .globo{background:rgba(194,85,42,.10);border-color:rgba(224,118,63,.35)}
 .cmt.ok>.globo{background:transparent;border-style:dashed}.cmt.ok>.globo p{color:var(--soft)}.cmt.ok>.av{opacity:.55}
 .ant{margin-bottom:12px}.ant summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--soft);min-height:32px;display:flex;align-items:center;gap:6px;list-style:none}
@@ -290,6 +298,7 @@ $("preguntas").innerHTML=T.preguntas.map(p=>`<article class="fc"><h3>${E(p.t)}</
 $("pie").textContent=`Bermejo · tablero de trabajo · actualizado el ${corta(T.actualizado)}`;
 
 // comentarios: se guardan en la planilla de Google (T.comentariosURL). Cada envío es una fila nueva: queda el historial.
+// Respuestas y cambios de estado también son filas, marcadas en «titulo»: "respuesta:<id>" y "estado:resuelto:<id>" / "estado:abierto:<id>".
 const URLC=(T.comentariosURL||"").trim();
 const cajas=[...document.querySelectorAll(".cm[data-id]")];
 const ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>';
@@ -298,33 +307,46 @@ const hora=ts=>new Date(ts).toLocaleString("es-AR",{day:"numeric",month:"numeric
 const LSN="bermejo-tablero-nombre";
 let nombre="";try{nombre=localStorage.getItem(LSN)||""}catch(e){}
 let todos=[];
-const pintaNombre=()=>document.querySelectorAll(".cm .nom").forEach(n=>{n.hidden=!!nombre});
-cajas.forEach(c=>{const id=c.dataset.id;
-const pq=id.startsWith("pregunta");
-c.innerHTML=`<div class="cm-h">${ICO}<span>${pq?"Respuestas":"Comentarios"}</span><span class="n" id="n-${id}" hidden></span><span class="ab cero" id="a-${id}">Sin ${pq?"respuestas":"comentarios"} todavía</span></div><div class="hilo" id="h-${id}"></div><details class="ant" id="d-${id}" hidden><summary></summary><div class="hilo" id="hv-${id}"></div></details><div class="comp" id="c-${id}"><label for="cm-${id}" class="sr">${pq?"Respuesta":"Comentario"}: ${E(tit(c))}</label><textarea id="cm-${id}" placeholder="${pq?"Escribí tu respuesta…":"Escribí un comentario…"}"></textarea>
-<div class="env"><input class="nom" id="nm-${id}" type="text" placeholder="Tu nombre" autocomplete="name"><button class="btn" type="button" id="b-${id}">Enviar</button></div><small id="m-${id}"></small></div>`;
-$("cm-"+id).addEventListener("input",e=>$("c-"+id).classList.toggle("lleno",!!e.target.value.trim()));
-$("b-"+id).onclick=()=>enviar(id,tit(c));});
-pintaNombre();
+const NOS=/^(salva|ale)(\s|$)/i,RE=/^respuesta:(.+)$/,ES=/^estado:(resuelto|abierto):(.+)$/;
+const ini=n=>NOS.test(n||"")||n==="Salva y Ale"?"SA":String(n||"?").trim().charAt(0);
+const fila=(id,ph,boton)=>`<textarea id="tx-${id}" placeholder="${ph}"></textarea><div class="env">${nombre?"":`<input class="nom" id="nm-${id}" type="text" placeholder="Tu nombre" autocomplete="name">`}<button class="lnk" type="button" data-a="cancelar" data-k="${id}">Cancelar</button><button class="btn" type="button" data-a="enviar" data-k="${id}">${boton}</button></div>`;
+cajas.forEach(c=>{const id=c.dataset.id,pq=id.startsWith("pregunta");
+c.innerHTML=`<div class="cm-h">${ICO}<span>${pq?"Respuestas":"Comentarios"}</span><span class="n" id="n-${id}" hidden></span><span class="ab cero" id="a-${id}">Sin ${pq?"respuestas":"comentarios"} todavía</span></div><div class="hilo" id="h-${id}"></div><details class="ant" id="d-${id}" hidden><summary></summary><div class="hilo" id="hv-${id}"></div></details><button class="nuevo" type="button" data-a="nuevo" data-caja="${id}">+ ${pq?"Responder esta pregunta":"Dejar un comentario"}</button><div class="comp" id="c-${id}" hidden></div><small id="m-${id}"></small>`;});
 const msg=(id,t)=>{const m=$("m-"+id);if(m)m.textContent=t};
-const uno=x=>`<div class="cmt${x.estado==="resuelto"?" ok":""}"><span class="av" aria-hidden="true">${E((x.nombre||"?").trim().charAt(0))}</span><div class="globo"><div class="q"><b>${E(x.nombre)}</b><span>${E(hora(x.fecha))}</span>${x.estado==="resuelto"?'<span class="res">✓ resuelto</span>':""}</div><p>${E(x.texto)}</p></div>${x.respuesta?`<div class="rta"><span class="av" aria-hidden="true">SA</span><div class="globo"><div class="q"><b>Salva y Ale</b><span>respondieron</span></div><p>${E(x.respuesta)}</p></div></div>`:""}</div>`;
-const pintaHilos=()=>cajas.forEach(c=>{const id=c.dataset.id,cs=todos.filter(x=>x.caja===id).sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha)));
-const ab=cs.filter(x=>x.estado!=="resuelto"),vis=ab.slice(-2),resto=cs.filter(x=>!vis.includes(x)),pq=id.startsWith("pregunta");
-$("h-"+id).innerHTML=vis.map(uno).join("");$("hv-"+id).innerHTML=resto.map(uno).join("");
-const d=$("d-"+id);d.hidden=!resto.length;d.querySelector("summary").textContent=resto.length?`Ver ${vis.length?"anteriores":"historial"} (${resto.length})`:"";
+// arma los hilos de una caja: comentarios raíz con sus respuestas y su estado vigente
+const hilos=caja=>{const rows=todos.filter(x=>x.caja===caja).sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha))),raiz=[],rp={},est={};
+rows.forEach(x=>{const t=String(x.titulo||"");let m;if(m=t.match(RE))(rp[m[1]]=rp[m[1]]||[]).push(x);else if(m=t.match(ES))est[m[2]]={e:m[1],por:x.nombre};else raiz.push(x)});
+return raiz.map(x=>{const s=est[x.id];return{...x,ok:s?s.e==="resuelto":x.estado==="resuelto",por:s&&s.e==="resuelto"?s.por:"",rs:[...(x.respuesta?[{nombre:"Salva y Ale",texto:x.respuesta}]:[]),...(rp[x.id]||[])]}})};
+const globo=(x,extra)=>`<span class="av${ini(x.nombre)==="SA"?" sa":""}" aria-hidden="true">${E(ini(x.nombre))}</span><div class="globo"><div class="q"><b>${E(x.nombre)}</b>${x.fecha?`<span>${E(hora(x.fecha))}</span>`:""}${extra||""}</div><p>${E(x.texto)}</p></div>`;
+const uno=(x,caja)=>`<div class="cmt${x.ok?" ok":""}">${globo(x,x.ok?`<span class="res">✓ resuelto${x.por?" · "+E(x.por):""}</span>`:"")}<div class="rs">${x.rs.map(r=>`<div class="rta">${globo(r)}</div>`).join("")}</div><div class="acc"><button class="lnk" type="button" data-a="responder" data-c="${E(x.id)}" data-caja="${caja}">↩ Responder</button><button class="lnk chk" type="button" data-a="${x.ok?"abierto":"resuelto"}" data-c="${E(x.id)}" data-caja="${caja}">${x.ok?"Reabrir":"✓ Marcar resuelto"}</button></div><div class="rf" id="rf-${E(x.id)}" hidden></div></div>`;
+const ocupado=()=>[...document.querySelectorAll(".cm .rf:not([hidden]),.cm .comp:not([hidden])")].length>0;
+const pintaHilos=()=>cajas.forEach(c=>{const id=c.dataset.id,cs=hilos(id),pq=id.startsWith("pregunta");
+const ab=cs.filter(x=>!x.ok),vis=ab.slice(-2),resto=cs.filter(x=>!vis.includes(x));
+$("h-"+id).innerHTML=vis.map(x=>uno(x,id)).join("");$("hv-"+id).innerHTML=resto.map(x=>uno(x,id)).join("");
+const d=$("d-"+id);d.hidden=!resto.length;d.querySelector("summary").textContent=resto.length?`Ver ${vis.length?"anteriores":"resueltos"} (${resto.length})`:"";
 const n=$("n-"+id);n.hidden=!cs.length;n.textContent=cs.length;
 const a=$("a-"+id);a.classList.toggle("cero",!ab.length);a.textContent=!cs.length?`Sin ${pq?"respuestas":"comentarios"} todavía`:ab.length?(ab.length===1?"1 abierto":ab.length+" abiertos"):"todo resuelto";});
-const cargar=()=>URLC?fetch(URLC).then(r=>r.json()).then(d=>{if(d&&d.ok){todos=d.comentarios||[];pintaHilos()}}).catch(()=>{}):Promise.resolve();
-const enviar=(id,titulo)=>{const el=$("cm-"+id),texto=el.value.trim();
-if(!nombre){const n=$("nm-"+id).value.trim();if(!n){msg(id,"Poné tu nombre para que sepamos quién comenta.");$("nm-"+id).focus();return}nombre=n;try{localStorage.setItem(LSN,n)}catch(e){}pintaNombre()}
-if(!texto){msg(id,"Escribí algo antes de enviar.");return}
-if(!URLC){msg(id,"Los comentarios todavía no están conectados. Copialo y mandalo por WhatsApp.");return}
-const b=$("b-"+id);b.disabled=true;msg(id,"Enviando…");
-fetch(URLC,{method:"POST",body:JSON.stringify({caja:id,titulo,nombre,texto})}).then(r=>r.json()).then(d=>{if(!d.ok)throw 0;
-el.value="";$("c-"+id).classList.remove("lleno");msg(id,"Enviado. ¡Gracias!");todos.push({caja:id,nombre,texto,fecha:new Date().toISOString(),estado:"abierto"});pintaHilos();cargar()})
-.catch(()=>msg(id,"No se pudo enviar. Probá de nuevo en un rato.")).finally(()=>{b.disabled=false})};
+const cargar=auto=>URLC?fetch(URLC).then(r=>r.json()).then(d=>{if(d&&d.ok){todos=d.comentarios||[];if(!(auto&&ocupado()))pintaHilos()}}).catch(()=>{}):Promise.resolve();
+const cerrar=()=>{document.querySelectorAll(".cm .rf,.cm .comp").forEach(f=>{f.hidden=true;f.innerHTML=""});document.querySelectorAll(".cm .nuevo").forEach(n=>n.hidden=false)};
+const abrir=(f,k,ph,boton)=>{cerrar();f.innerHTML=fila(k,ph,boton)+`<small id="m-${k}"></small>`;f.hidden=false;f.dataset.k=k;const t=$("tx-"+k);if(t)t.focus()};
+const post=o=>fetch(URLC,{method:"POST",body:JSON.stringify({...o,nombre})}).then(r=>r.json()).then(d=>{if(!d.ok)throw 0;return d});
+const pideNombre=k=>{if(nombre)return true;const i=$("nm-"+k),n=i?i.value.trim():"";if(!n){msg(k,"Poné tu nombre para que sepamos quién es.");i&&i.focus();return false}nombre=n;try{localStorage.setItem(LSN,n)}catch(e){}return true};
+document.addEventListener("click",e=>{const b=e.target.closest(".cm [data-a]");if(!b)return;const a=b.dataset.a,caja=b.dataset.caja||b.closest(".cm").dataset.id,c=b.dataset.c;
+if(a==="nuevo"){abrir($("c-"+caja),"n-"+caja,caja.startsWith("pregunta")?"Escribí tu respuesta…":"Escribí un comentario…","Enviar");$("c-"+caja).dataset.modo="nuevo";b.hidden=true;$("c-"+caja).dataset.caja=caja;return}
+if(a==="responder"){const f=$("rf-"+c);abrir(f,"r-"+c,"Escribí tu respuesta…","Responder");f.dataset.modo="responder";f.dataset.caja=caja;f.dataset.c=c;return}
+if(a==="cancelar"){cerrar();return}
+if(a==="resuelto"||a==="abierto"){if(!URLC)return;
+if(!nombre){const f=$("rf-"+c);cerrar();f.innerHTML=`<div class="env"><input class="nom" id="nm-e-${E(c)}" type="text" placeholder="Tu nombre" autocomplete="name"><button class="lnk" type="button" data-a="cancelar">Cancelar</button><button class="btn" type="button" data-a="enviar" data-k="e-${E(c)}">${a==="resuelto"?"Marcar resuelto":"Reabrir"}</button></div><small id="m-e-${E(c)}"></small>`;f.hidden=false;f.dataset.modo=a;f.dataset.caja=caja;f.dataset.c=c;$("nm-e-"+c).focus();return}
+b.disabled=true;post({caja,titulo:`estado:${a}:${c}`,texto:a==="resuelto"?"Marcó como resuelto":"Reabrió el comentario"}).then(()=>{todos.push({caja,titulo:`estado:${a}:${c}`,nombre,fecha:new Date().toISOString()});pintaHilos();cargar()}).catch(()=>{b.disabled=false;msg(caja,"No se pudo guardar. Probá de nuevo en un rato.")});return}
+if(a==="enviar"){const f=b.closest(".rf,.comp"),k=b.dataset.k,modo=f.dataset.modo,cj=f.dataset.caja;
+if(!pideNombre(k))return;
+if(!URLC){msg(k,"Los comentarios todavía no están conectados.");return}
+let o;if(modo==="resuelto"||modo==="abierto")o={caja:cj,titulo:`estado:${modo}:${f.dataset.c}`,texto:modo==="resuelto"?"Marcó como resuelto":"Reabrió el comentario"};
+else{const texto=($("tx-"+k).value||"").trim();if(!texto){msg(k,"Escribí algo antes de enviar.");return}o={caja:cj,titulo:modo==="responder"?`respuesta:${f.dataset.c}`:tit($("c-"+cj)),texto}}
+b.disabled=true;msg(k,"Enviando…");
+post(o).then(d=>{todos.push({...o,id:d.id,nombre,fecha:new Date().toISOString(),estado:"abierto"});cerrar();pintaHilos();msg(cj,modo==="nuevo"?"Enviado. ¡Gracias!":"");cargar()}).catch(()=>{b.disabled=false;msg(k,"No se pudo enviar. Probá de nuevo en un rato.")})}});
 if(!URLC){$("aviso").hidden=false;$("avisoT").textContent="Los comentarios todavía no están conectados.";$("copiar").hidden=true}
-cargar();setInterval(()=>{if(!document.hidden)cargar()},60000);
+cargar();setInterval(()=>{if(!document.hidden)cargar(true)},60000);
 
 // pruebas iniciales
 const LB=[];
