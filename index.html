@@ -23,7 +23,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--red2);outline-offset:2px}
 
 /* cabecera */
-header{color:#fff;padding-bottom:0;padding-top:clamp(40px,7vw,88px);background:radial-gradient(120% 140% at 100% 0%,#1d1510 0%,#0c0a09 60%);border-bottom:1px solid var(--line)}
+header{color:#fff;padding-bottom:0;padding-top:clamp(40px,7vw,88px);background:#0c0a09;border-bottom:1px solid var(--line);position:relative;isolation:isolate;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;z-index:-1;background:url(pruebas/f-parrillada-v3-hd.jpg) center 58%/cover no-repeat;opacity:.3;filter:saturate(.85)}
+header:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,10,9,.92) 0%,rgba(12,10,9,.55) 55%,rgba(12,10,9,.75) 100%),linear-gradient(0deg,#0c0a09 0%,rgba(12,10,9,0) 60%)}
+header h1,.kpis{text-shadow:0 2px 18px rgba(0,0,0,.6)}
 .top{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
 header small{font-weight:600;color:var(--oro);font-size:15px}
 header h1{font-size:clamp(52px,8vw,96px);margin-top:4px;font-weight:700}
@@ -145,6 +148,12 @@ textarea{width:100%;min-height:64px;font:16px/1.45 Inter,sans-serif;color:var(--
 .lb button{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:99px;width:48px;height:48px;font-size:24px}
 .lb .x{top:14px;right:14px}.lb .a{left:10px;top:50%}.lb .b{right:10px;top:50%}
 footer{font-size:14px;color:var(--soft)}
+/* separadores: cuchillo de carnicero */
+.sep{position:relative;height:0;z-index:1;display:flex;align-items:center;justify-content:center;padding-inline:max(5vw,16px)}
+.sep:before,.sep:after{content:"";flex:1;max-width:360px;height:1px;background:linear-gradient(90deg,transparent,rgba(217,180,138,.45))}
+.sep:after{transform:scaleX(-1)}
+.sep svg{width:132px;height:31px;margin-inline:16px;flex:none;color:var(--oro)}
+.sep.inv svg{transform:scaleX(-1)}
 @media(prefers-reduced-motion:reduce){.ph img{transition:none}}
 </style>
 </head>
@@ -165,17 +174,20 @@ footer{font-size:14px;color:var(--soft)}
 <div class="ley"><span><i style="background:var(--red)"></i>En curso</span><span><i style="background:var(--rojo-claro)"></i>Próximo</span><span><i style="background:var(--oro)"></i>Hecho</span><span id="leyAus"></span></div></div>
 <div id="cronoLista"></div></div>
 </div></section>
+<div class="sep" aria-hidden="true"><svg viewBox="0 0 120 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M70 6H11C6 6 3 7.5 2 9.5 13 20 38 23 70 23Z" fill="#0c0a09"/><path d="M14 10.5H64" stroke-width="1" opacity=".45"/><rect x="70" y="4.5" width="6" height="20" rx="1.5" fill="#0c0a09"/><rect x="76" y="8.5" width="40" height="12" rx="5" fill="#0c0a09"/><circle cx="85" cy="14.5" r="1.6" fill="currentColor"/><circle cx="96" cy="14.5" r="1.6" fill="currentColor"/><circle cx="107" cy="14.5" r="1.6" fill="currentColor"/></svg></div>
 
 <section class="band pale"><div class="wrap">
 <h2>Próximos pasos</h2>
 <div class="dos" style="margin-top:20px"><div class="col" id="c-nos"></div><div class="col" id="c-ustedes"></div></div>
 </div></section>
+<div class="sep inv" aria-hidden="true"><svg viewBox="0 0 120 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M70 6H11C6 6 3 7.5 2 9.5 13 20 38 23 70 23Z" fill="#0c0a09"/><path d="M14 10.5H64" stroke-width="1" opacity=".45"/><rect x="70" y="4.5" width="6" height="20" rx="1.5" fill="#0c0a09"/><rect x="76" y="8.5" width="40" height="12" rx="5" fill="#0c0a09"/><circle cx="85" cy="14.5" r="1.6" fill="currentColor"/><circle cx="96" cy="14.5" r="1.6" fill="currentColor"/><circle cx="107" cy="14.5" r="1.6" fill="currentColor"/></svg></div>
 
 <section class="band"><div class="wrap">
 <h2>Frentes de trabajo</h2>
 <p class="soft" style="margin-top:6px">Todo lo que entregamos hasta la apertura: cada frente con sus piezas, su estado, quién lo lleva y un lugar para comentar.</p>
 <div class="fr" id="frentes"></div>
 </div></section>
+<div class="sep" aria-hidden="true"><svg viewBox="0 0 120 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M70 6H11C6 6 3 7.5 2 9.5 13 20 38 23 70 23Z" fill="#0c0a09"/><path d="M14 10.5H64" stroke-width="1" opacity=".45"/><rect x="70" y="4.5" width="6" height="20" rx="1.5" fill="#0c0a09"/><rect x="76" y="8.5" width="40" height="12" rx="5" fill="#0c0a09"/><circle cx="85" cy="14.5" r="1.6" fill="currentColor"/><circle cx="96" cy="14.5" r="1.6" fill="currentColor"/><circle cx="107" cy="14.5" r="1.6" fill="currentColor"/></svg></div>
 
 <section class="band pale"><div class="wrap">
 <h2>Lo que necesitamos definir</h2>
