@@ -107,19 +107,35 @@ body.v-pruebas #vTablero,body:not(.v-pruebas) #vPruebas{display:none}
 .fc .q{font-size:14px;color:var(--soft)}
 .fc .when{font-size:14px;font-weight:600}
 .pzs{font-size:14px}.pzs b{font:700 22px/1 "Barlow Condensed",sans-serif;color:var(--red2)}.pzs i{display:block;height:6px;border-radius:3px;background:var(--rojo-claro);margin-top:6px;overflow:hidden}.pzs i span{display:block;height:100%;background:var(--red2)}
-.cm{margin-top:auto;padding-top:6px}
-textarea{width:100%;min-height:64px;font:16px/1.45 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:10px 12px;resize:vertical}
-.cm small{display:block;font-size:13px;color:var(--soft);min-height:18px;margin-top:4px}
-
+.cm{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.cm-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--oro);margin-bottom:10px}
+.cm-h svg{width:16px;height:16px;flex:none}
+.cm-h .n{background:var(--oro);color:#0c0a09;border-radius:99px;min-width:20px;height:20px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:0}
+.cm-h .n[hidden]{display:none}
+.cm-h .ab{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:600;color:var(--red2);font-size:13px}
+.cm-h .ab.cero{color:var(--soft);font-weight:400}
+textarea{width:100%;min-height:46px;height:46px;font:15px/1.45 Inter,sans-serif;color:var(--ink);background:rgba(0,0,0,.28);border:1px dashed #4a3a2e;border-radius:6px;padding:11px 12px;resize:none;transition:height .15s}
+.comp:focus-within textarea,.comp.lleno textarea{height:92px;border-style:solid;border-color:var(--oro);resize:vertical}
+.comp .env{display:none}.comp:focus-within .env,.comp.lleno .env{display:flex}
+.cm small{display:block;font-size:13px;color:var(--soft);margin-top:4px}.cm small:empty{display:none}
 .sr{position:absolute;left:-9999px}
-.hilo{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
-.cmt{background:#1f1814;border-radius:3px;padding:8px 12px;font-size:15px}
-.cmt .q{font-size:13px;color:var(--soft)}.cmt .q b{color:var(--ink)}
-.cmt p{margin:2px 0 0;white-space:pre-wrap}.cmt.ok p{color:var(--soft)}
-.cmt .rta{border-left:3px solid var(--red2);padding-left:8px;margin-top:6px;color:var(--ink)}
-.res{color:var(--red2);font-weight:600}
-.env{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.env .btn{margin-left:auto}
-.nom{flex:1 1 160px;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:9px 14px;min-height:44px}
+.hilo{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.hilo:empty{display:none}
+.cmt{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px}
+.av{width:28px;height:28px;border-radius:50%;background:#3a2a20;color:var(--oro);font:700 13px/28px Inter,sans-serif;text-align:center;text-transform:uppercase}
+.globo{background:#2a201a;border:1px solid #3a2c22;border-radius:2px 12px 12px 12px;padding:8px 12px 10px}
+.globo .q{font-size:12.5px;color:var(--soft);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}.globo .q b{color:var(--ink);font-size:13.5px}
+.globo p{margin:3px 0 0;white-space:pre-wrap;font-size:15px;color:var(--ink)}
+.res{margin-left:auto;font-size:11.5px;font-weight:600;color:#0c0a09;background:var(--oro);border-radius:99px;padding:1px 8px}
+.rta{grid-column:2;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;margin-top:4px}
+.rta .av{width:24px;height:24px;line-height:24px;font-size:9.5px;letter-spacing:-.02em;background:var(--red);color:#fff}
+.rta .globo{background:rgba(194,85,42,.10);border-color:rgba(224,118,63,.35)}
+.cmt.ok>.globo{background:transparent;border-style:dashed}.cmt.ok>.globo p{color:var(--soft)}.cmt.ok>.av{opacity:.55}
+.ant{margin-bottom:12px}.ant summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--soft);min-height:32px;display:flex;align-items:center;gap:6px;list-style:none}
+.ant summary::-webkit-details-marker{display:none}.ant summary:before{content:"›";font-size:18px;line-height:1;transition:transform .15s}.ant[open] summary:before{transform:rotate(90deg)}
+.ant .hilo{margin:8px 0 0}
+.env{gap:8px;margin-top:8px;flex-wrap:wrap}.env .btn{margin-left:auto}
+.nom{flex:1 1 160px;font:15px Inter,sans-serif;color:var(--ink);background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:6px;padding:9px 14px;min-height:44px}
 .btn:disabled{opacity:.5}
 /* preguntas */
 .pq{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px;margin-top:20px}
@@ -276,6 +292,7 @@ $("pie").textContent=`Bermejo · tablero de trabajo · actualizado el ${corta(T.
 // comentarios: se guardan en la planilla de Google (T.comentariosURL). Cada envío es una fila nueva: queda el historial.
 const URLC=(T.comentariosURL||"").trim();
 const cajas=[...document.querySelectorAll(".cm[data-id]")];
+const ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>';
 const tit=el=>(el.closest(".fc")?.querySelector("h3")?.textContent||"").trim();
 const hora=ts=>new Date(ts).toLocaleString("es-AR",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});
 const LSN="bermejo-tablero-nombre";
@@ -283,13 +300,20 @@ let nombre="";try{nombre=localStorage.getItem(LSN)||""}catch(e){}
 let todos=[];
 const pintaNombre=()=>document.querySelectorAll(".cm .nom").forEach(n=>{n.hidden=!!nombre});
 cajas.forEach(c=>{const id=c.dataset.id;
-c.innerHTML=`<div class="hilo" id="h-${id}"></div><label for="cm-${id}" class="sr">Comentario: ${E(tit(c))}</label><textarea id="cm-${id}" placeholder="${id.startsWith("pregunta")?"Tu respuesta…":"Tu comentario…"}"></textarea>
-<div class="env"><input class="nom" id="nm-${id}" type="text" placeholder="Tu nombre" autocomplete="name"><button class="btn" type="button" id="b-${id}">Enviar</button></div><small id="m-${id}"></small>`;
+const pq=id.startsWith("pregunta");
+c.innerHTML=`<div class="cm-h">${ICO}<span>${pq?"Respuestas":"Comentarios"}</span><span class="n" id="n-${id}" hidden></span><span class="ab cero" id="a-${id}">Sin ${pq?"respuestas":"comentarios"} todavía</span></div><div class="hilo" id="h-${id}"></div><details class="ant" id="d-${id}" hidden><summary></summary><div class="hilo" id="hv-${id}"></div></details><div class="comp" id="c-${id}"><label for="cm-${id}" class="sr">${pq?"Respuesta":"Comentario"}: ${E(tit(c))}</label><textarea id="cm-${id}" placeholder="${pq?"Escribí tu respuesta…":"Escribí un comentario…"}"></textarea>
+<div class="env"><input class="nom" id="nm-${id}" type="text" placeholder="Tu nombre" autocomplete="name"><button class="btn" type="button" id="b-${id}">Enviar</button></div><small id="m-${id}"></small></div>`;
+$("cm-"+id).addEventListener("input",e=>$("c-"+id).classList.toggle("lleno",!!e.target.value.trim()));
 $("b-"+id).onclick=()=>enviar(id,tit(c));});
 pintaNombre();
 const msg=(id,t)=>{const m=$("m-"+id);if(m)m.textContent=t};
-const pintaHilos=()=>cajas.forEach(c=>{const id=c.dataset.id,h=$("h-"+id),cs=todos.filter(x=>x.caja===id);
-h.innerHTML=cs.map(x=>`<div class="cmt${x.estado==="resuelto"?" ok":""}"><div class="q"><b>${E(x.nombre)}</b> · ${E(hora(x.fecha))}${x.estado==="resuelto"?' · <span class="res">resuelto</span>':""}</div><p>${E(x.texto)}</p>${x.respuesta?`<p class="rta">${E(x.respuesta)}</p>`:""}</div>`).join("")});
+const uno=x=>`<div class="cmt${x.estado==="resuelto"?" ok":""}"><span class="av" aria-hidden="true">${E((x.nombre||"?").trim().charAt(0))}</span><div class="globo"><div class="q"><b>${E(x.nombre)}</b><span>${E(hora(x.fecha))}</span>${x.estado==="resuelto"?'<span class="res">✓ resuelto</span>':""}</div><p>${E(x.texto)}</p></div>${x.respuesta?`<div class="rta"><span class="av" aria-hidden="true">SA</span><div class="globo"><div class="q"><b>Salva y Ale</b><span>respondieron</span></div><p>${E(x.respuesta)}</p></div></div>`:""}</div>`;
+const pintaHilos=()=>cajas.forEach(c=>{const id=c.dataset.id,cs=todos.filter(x=>x.caja===id).sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha)));
+const ab=cs.filter(x=>x.estado!=="resuelto"),vis=ab.slice(-2),resto=cs.filter(x=>!vis.includes(x)),pq=id.startsWith("pregunta");
+$("h-"+id).innerHTML=vis.map(uno).join("");$("hv-"+id).innerHTML=resto.map(uno).join("");
+const d=$("d-"+id);d.hidden=!resto.length;d.querySelector("summary").textContent=resto.length?`Ver ${vis.length?"anteriores":"historial"} (${resto.length})`:"";
+const n=$("n-"+id);n.hidden=!cs.length;n.textContent=cs.length;
+const a=$("a-"+id);a.classList.toggle("cero",!ab.length);a.textContent=!cs.length?`Sin ${pq?"respuestas":"comentarios"} todavía`:ab.length?(ab.length===1?"1 abierto":ab.length+" abiertos"):"todo resuelto";});
 const cargar=()=>URLC?fetch(URLC).then(r=>r.json()).then(d=>{if(d&&d.ok){todos=d.comentarios||[];pintaHilos()}}).catch(()=>{}):Promise.resolve();
 const enviar=(id,titulo)=>{const el=$("cm-"+id),texto=el.value.trim();
 if(!nombre){const n=$("nm-"+id).value.trim();if(!n){msg(id,"Poné tu nombre para que sepamos quién comenta.");$("nm-"+id).focus();return}nombre=n;try{localStorage.setItem(LSN,n)}catch(e){}pintaNombre()}
@@ -297,7 +321,7 @@ if(!texto){msg(id,"Escribí algo antes de enviar.");return}
 if(!URLC){msg(id,"Los comentarios todavía no están conectados. Copialo y mandalo por WhatsApp.");return}
 const b=$("b-"+id);b.disabled=true;msg(id,"Enviando…");
 fetch(URLC,{method:"POST",body:JSON.stringify({caja:id,titulo,nombre,texto})}).then(r=>r.json()).then(d=>{if(!d.ok)throw 0;
-el.value="";msg(id,"Enviado. ¡Gracias!");todos.push({caja:id,nombre,texto,fecha:new Date().toISOString(),estado:"abierto"});pintaHilos();cargar()})
+el.value="";$("c-"+id).classList.remove("lleno");msg(id,"Enviado. ¡Gracias!");todos.push({caja:id,nombre,texto,fecha:new Date().toISOString(),estado:"abierto"});pintaHilos();cargar()})
 .catch(()=>msg(id,"No se pudo enviar. Probá de nuevo en un rato.")).finally(()=>{b.disabled=false})};
 if(!URLC){$("aviso").hidden=false;$("avisoT").textContent="Los comentarios todavía no están conectados.";$("copiar").hidden=true}
 cargar();setInterval(()=>{if(!document.hidden)cargar()},60000);
